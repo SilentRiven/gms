@@ -1,0 +1,2420 @@
+schema_version: 1
+kind: origin
+id: origin.capital.scholar
+name: 王都学者
+description: 出身于王都旧图书馆的年轻学者，擅长研习，但缺少实战经验。
+tags: [capital, academy, research]
+birthplace: 王都
+attribute_ranges:
+  intelligence: {min: 12, max: 16}
+  spirit: {min: 10, max: 14}
+  strength: {min: 7, max: 10}
+  agility: {min: 8, max: 11}
+  perception: {min: 10, max: 13}
+  luck: {min: 8, max: 12}
+starting_resources:
+  gold: 50
+  reputation: 8
+  knowledge: 20
+growth_modifiers:
+  research: 0.20
+  adventure: -0.05
+initial_talent_choices: 1
+initial_talent_pool: initial
+starting_spells:
+  - spell.element.fire.fireball
+event_pool_tags: [capital, academy]
+effects:
+  - type: set_flag
+    key: origin.capital.scholar
+    value: true
+---
+schema_version: 1
+kind: spell
+id: spell.element.fire.fireball
+name: 火球术
+description: 凝聚火光形成基础火球，是最常见的元素攻击法术之一。
+tags: [fire, single_target, projectile, burn]
+school: element
+element: fire
+tier: 1
+rarity: common
+lore: 学院第一课通常会教学生如何让火球保持稳定，而不是追求更大的爆炸。
+acquisition:
+  weight: 100
+  sources: [study, adventure, event]
+---
+schema_version: 1
+kind: spell
+id: spell.arcane.arcane_missile
+name: 奥术飞弹
+description: 稳定的奥术能量冲击，适合处理抗性复杂的目标。
+tags: [arcane, single_target, penetration]
+school: arcane
+element: null
+tier: 1
+rarity: common
+lore: 奥术飞弹的价值不在于威力，而在于它很少被普通防护完全挡住。
+acquisition:
+  weight: 100
+  sources: [study, adventure, event]
+---
+schema_version: 1
+kind: spell
+id: spell.enchantment.mana_amplification
+name: 魔力增幅
+description: 调整魔力流动，使后续法术的整体效果得到提升。
+tags: [enchantment, multiplier]
+school: enchantment
+element: null
+tier: 1
+rarity: common
+lore: 赋能师相信，真正决定战斗结果的不是第一道火焰，而是火焰背后被放大的魔力。
+acquisition:
+  weight: 100
+  sources: [study, event]
+---
+schema_version: 1
+kind: talent
+id: talent.level.10.zhiqu_tongdiao
+name: 智躯同调
+description: 让智力与精神反向滋养身体，使施法者不再完全依赖肉体锻炼。
+tags: [level_node, transformation, attributes]
+category: level_node
+grade: C
+node_level: 10
+unique_per_run: true
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [strength, agility, hp]
+settlement:
+  layer: scaling
+  description: 将智力和精神的一部分转化为身体属性
+effects:
+  - type: attribute_from_attributes
+    target: strength
+    sources: [intelligence, spirit]
+    ratio: 0.15
+  - type: attribute_from_attributes
+    target: agility
+    sources: [intelligence, spirit]
+    ratio: 0.10
+---
+schema_version: 1
+kind: talent
+id: talent.great_creation.05.origin_echo
+name: 起源回响
+description: 大创造术开始理解生命成长的底层结构，使每次升级获得更多自由属性点。
+tags: [great_creation, level_growth]
+category: great_creation
+grade: C
+progress_threshold: 5
+attributes:
+  affinity: [all]
+  affects: [attribute_points]
+settlement:
+  layer: rule
+  description: 每级自由属性点增加
+effects:
+  - type: level_up_attribute_points
+    value: 1
+    retroactive: true
+---
+schema_version: 1
+kind: talent
+id: talent.god.nessera.authority.nameless_throat
+name: 无名之喉
+description: 掌握失名之力，可以从敌人的规则中抹去一个名字。
+tags: [evil_god_authority, nessera, rule_erasure]
+category: evil_god_authority
+grade: SS
+god: god.nessera
+attributes:
+  affinity: [spirit, perception]
+  affects: [penetration, mental_resistance]
+settlement:
+  layer: rule
+  description: 有概率抹除敌方一个特殊规则或名称类防御
+effects:
+  - type: add_rule
+    key: erase_enemy_rule
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.god.nessera.special.name_lost
+name: 失名者
+description: 第一次记忆或真名类攻击不会生效，反而会让你窥见大创造术的一角。
+tags: [evil_god_special, nessera, mental_resistance]
+category: evil_god_special
+grade: S
+god: god.nessera
+attributes:
+  affinity: [spirit, perception]
+  affects: [mental_resistance, great_creation]
+settlement:
+  layer: rule
+  description: 每局首次免疫记忆或真名类负面效果
+effects:
+  - type: immunity_once
+    key: memory_or_true_name
+    value: 1
+  - type: add_great_creation
+    value: 1
+---
+schema_version: 1
+kind: evil_god
+id: god.nessera
+name: 无星之喉·涅瑟拉
+description: 吞下地区、人物与历史事件名字的邪神。
+tags: [evil_god, stars, memory, silence]
+true_name: 涅瑟拉
+epithet: 无星之喉
+domains: [星海, 失名, 记忆, 寂静]
+timeline:
+  omen_from_year: 3
+  projection_from_year: 6
+  deadline_year: 10
+references:
+  omen_events:
+    - event.god.nessera.omen.starless_night
+  projection_event: event.god.nessera.projection.history
+  resolution_events:
+    - event.god.nessera.resolution.seal
+    - event.god.nessera.resolution.expel
+    - event.god.nessera.resolution.report
+    - event.god.nessera.resolution.combat
+authority_talent: talent.god.nessera.authority.nameless_throat
+special_talents:
+  - talent.god.nessera.special.name_lost
+  - talent.god.nessera.special.star_devouring_echo
+death_text:
+  unknown_name: ？？？？？降临，你没能守护这个世界。
+  known_name: 无星之喉·涅瑟拉吞下了王都之名，你没能守护这个世界。
+deadline_check:
+  calamity_power: 1000
+  survival_stat: survival_power
+  failure_effect: kill_player
+  success_effect: lock_world_ending
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.omen.starless_night
+name: 缺失的星
+description: 夜空中少了一颗只有你能察觉的星。
+tags: [omen, nessera, perception]
+event_type: omen
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: year_between
+      min: 3
+      max: 9
+    - type: attribute_at_least
+      attribute: perception
+      value: 12
+  chance: 0.18
+choices:
+  - id: record
+    text: 把缺失的星位记录下来
+    requirements: {}
+    effects:
+      - type: add_flag_value
+        key: nessera_omen_progress
+        value: 1
+      - type: set_flag
+        key: nessera_starless_night
+        value: true
+    result_text: 你记下了缺失星位。纸面上的空白像一张正在张开的嘴。
+  - id: ignore
+    text: 转身离开
+    requirements: {}
+    effects:
+      - type: add_path_marks
+        path: domination
+        value: 1
+    result_text: 你决定不再深究。当天夜里，你梦见自己失去了声音。
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.projection.history
+name: 历史投影
+description: 旧天文台下浮现出一段被抹去的历史。
+tags: [projection, nessera, history]
+event_type: projection
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: year_at_least
+      value: 6
+    - type: flag
+      key: nessera_starless_night
+      value: true
+choices:
+  - id: listen
+    text: 倾听历史投影
+    requirements: {}
+    effects:
+      - type: reveal_god
+        god: god.nessera
+      - type: add_flag_value
+        key: nessera_projection_seen
+        value: 1
+    result_text: 第十年冬至，无星之喉将吞下王都之名。真名：涅瑟拉。
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+id: ending.he.guardian.watch_new_world
+name: 守望新世
+description: 阻止所有邪神入侵后，世界继续存在。
+tags: [ending, he, guardian]
+ending_class: he
+path: guardian
+priority: 100
+requirements:
+  checks:
+    talent: true
+    power: true
+    evil_gods: true
+  resolved_gods: 9
+  world_integrity_min: 60
+text: 你没有成为新的神，也没有把世界变成自己的所有物。晨光重新照进王都时，人们只记得一场漫长而无法解释的噩梦。
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+id: ending.he.creation.grasp_creation
+name: 执掌创世
+description: 获取全部权柄并重构世界秩序，成为新神。
+tags: [ending, he, creation]
+ending_class: he
+path: creation
+priority: 110
+requirements:
+  checks:
+    talent: true
+    power: true
+    evil_gods: true
+  resolved_gods: 9
+  authorities_min: 9
+  great_creation_min: 95
+  world_integrity_min: 60
+text: 你以大创造术覆盖旧世界的规则。旧神的名字熄灭，新的秩序从你的手中展开。
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+id: ending.dark_he.domination.all_forms_one
+name: 万相归一
+description: 以权柄统治世界，成为新的邪神。
+tags: [ending, dark_he, domination]
+ending_class: dark_he
+path: domination
+priority: 105
+requirements:
+  checks:
+    talent: true
+    power: true
+    evil_gods: true
+  resolved_gods: 9
+  authorities_min: 7
+  world_integrity_min: 60
+text: 世界仍然存在，但它不再拥有选择。你坐在旧神的残骸之上，成为唯一被允许书写命运的存在。
+---
+schema_version: 1
+kind: mastery
+id: mastery.element.fire
+name: 火焰精通
+description: 火元素的范围、效率与伤害专精。
+tags: [mastery, element, fire]
+school: element
+element: fire
+tracks:
+  - key: range
+    name: 范围
+    max_level: 3
+  - key: efficiency
+    name: 效率
+    max_level: 3
+  - key: damage
+    name: 伤害
+    max_level: 3
+ultimate_talent: talent.element.fire.ultimate.aflame_world
+---
+schema_version: 1
+kind: talent
+id: talent.god.nessera.special.star_devouring_echo
+name: 吞星回响
+description: 被遗忘的法术会回应你，但每一次回应都会让无星之喉更接近现实。
+tags: [evil_god_special, nessera, spell_discovery, risk]
+category: evil_god_special
+grade: S
+god: god.nessera
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [spell_discovery, omen_progress]
+settlement:
+  layer: rule
+  description: 研习时可能从被遗忘法术池额外获得法术，但会推进涅瑟拉异兆
+effects:
+  - type: learn_random_spell
+    school: any
+    element: null
+    count: 1
+    tier_max: 10
+    chance: 0.15
+  - type: add_flag_value
+    key: nessera_omen_progress
+    value: 1
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.resolution.seal
+name: 封印无名之喉
+description: 以记忆为代价，将无星之喉封入一段被所有人遗忘的历史。
+tags: [resolution, nessera, guardian]
+event_type: resolution
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: has_flag
+      key: nessera_projection_seen
+      value: true
+choices:
+  - id: seal
+    text: 献出一段记忆并完成封印
+    requirements:
+      all:
+        - type: attribute_at_least
+          attribute: spirit
+          value: 40
+        - type: attribute_at_least
+          attribute: perception
+          value: 30
+    effects:
+      - type: add_path_marks
+        path: guardian
+        value: 3
+      - type: add_great_creation
+        value: 10
+      - type: set_flag
+        key: nessera_resolved
+        value: true
+    result_text: 封印完成。你忘记了某个重要的人，但王都的名字重新出现在所有地图上。
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.resolution.expel
+name: 改写失名者
+description: 以奥术与大创造术改写无星之喉留下的名字。
+tags: [resolution, nessera, creation]
+event_type: resolution
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: has_flag
+      key: nessera_projection_seen
+      value: true
+choices:
+  - id: expel
+    text: 改写真名并将其驱逐
+    requirements:
+      all:
+        - type: attribute_at_least
+          attribute: intelligence
+          value: 40
+        - type: great_creation_at_least
+          value: 25
+    effects:
+      - type: add_path_marks
+        path: creation
+        value: 3
+      - type: add_great_creation
+        value: 10
+      - type: set_flag
+        key: nessera_resolved
+        value: true
+    result_text: 无星之喉的名字被新的规则覆盖，王都重新拥有了自己的历史。
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.resolution.report
+name: 上报正神
+description: 将无星之喉的异兆与真名上报给正神教会。
+tags: [resolution, nessera, guardian, divine]
+event_type: resolution
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: has_flag
+      key: nessera_projection_seen
+      value: true
+choices:
+  - id: report
+    text: 向正神教会递交异兆记录
+    requirements:
+      all:
+        - type: attribute_at_least
+          attribute: spirit
+          value: 25
+    effects:
+      - type: add_path_marks
+        path: guardian
+        value: 2
+      - type: add_great_creation
+        value: 7
+      - type: set_flag
+        key: nessera_resolved
+        value: true
+    result_text: 正神介入封印。王都得救了，但祂的权柄不再属于你。
+---
+schema_version: 1
+kind: event
+id: event.god.nessera.resolution.combat
+name: 直面无名教团
+description: 找到无星之喉的教徒，并在真名被抹去前终结仪式。
+tags: [resolution, nessera, combat]
+event_type: resolution
+god: god.nessera
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: has_flag
+      key: nessera_starless_night
+      value: true
+choices:
+  - id: fight_cult
+    text: 攻入无名教团的仪式场
+    requirements:
+      all:
+        - type: level_at_least
+          value: 20
+    effects:
+      - type: add_path_marks
+        path: domination
+        value: 2
+      - type: add_great_creation
+        value: 10
+      - type: grant_authority
+        god: god.nessera
+      - type: set_flag
+        key: nessera_resolved
+        value: true
+    result_text: 仪式被终止。你从教团首领的遗骸中得到一枚没有名字的黑色碎片。
+---
+schema_version: 1
+kind: talent
+id: talent.element.fire.ultimate.aflame_world
+name: 焚世
+description: 火焰三系精通圆满后解锁的终极天赋，使全部火系法术产生质变。
+tags: [mastery_ultimate, element, fire]
+category: mastery_ultimate
+grade: SS
+school: element
+element: fire
+attributes:
+  affinity: [intelligence]
+  affects: [elemental_power, range, burn]
+settlement:
+  layer: multiplier
+  description: 大幅提高全部火系法术的数值与范围
+effects:
+  - type: multiply_stat
+    stat: elemental_power
+    value: 1.5
+  - type: add_rule
+    key: fire_burn_all
+    value: 1
+---
+schema_version: 1
+kind: npc
+id: npc.starting_town.mayor_daughter
+name: 镇长女儿
+description: 小镇镇长的女儿，性格温和但很有主见。
+tags: [starting_town, romance, family]
+role: 镇长女儿
+origin: origin.starting_town
+relationship:
+  initial: 0
+  stages:
+    - key: acquaintance
+      min: 10
+    - key: friend
+      min: 25
+    - key: romance
+      min: 50
+    - key: marriage
+      min: 70
+---
+schema_version: 1
+kind: ending
+ending_scope: life
+ending_class: life
+id: ending.life.happy_family
+name: 幸福之家
+description: 与重要的人建立家庭，度过了平静而完整的一生。
+tags: [life, romance, family]
+life_tags: [romance, family, peaceful]
+priority: 60
+requirements:
+  all:
+    - type: flag
+      key: married_mayor_daughter
+      value: true
+    - type: relationship_at_least
+      npc: npc.starting_town.mayor_daughter
+      value: 70
+text: 你与镇长的女儿成婚，在边境小镇度过了二十年平静生活。你没有成为传说中的法神，但餐桌旁始终有人等你回家。
+---
+schema_version: 1
+kind: ending
+ending_scope: life
+ending_class: life
+id: ending.life.ordinary_contentment
+name: 平凡而满足的一生
+description: 没有传奇经历，但也没有被世界遗忘。
+tags: [life, ordinary, peaceful]
+life_tags: [ordinary, peaceful]
+priority: 10
+requirements:
+  all:
+    - type: flag
+      key: lived_to_old_age
+      value: true
+text: 你成为一名普通的法术师，教过几名学生，修过几次屋顶，最后在一个安静的清晨离开了世界。
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+ending_class: failure
+id: ending.failure.unknown_arrival
+name: 未知降临
+description: 邪神在真名未知时降临，世界进入灾变结局。
+tags: [world, failure, evil_god]
+path: any
+priority: 200
+requirements:
+  all:
+    - type: flag
+      key: world_ending_unknown_god
+      value: true
+text: ？？？？？降临，你没能守护这个世界。
+---
+schema_version: 1
+kind: origin
+id: origin.starting_town
+name: 边境小镇
+description: 位于王国边缘的小镇，远离王都政治，却更早接触到异常传闻。
+tags: [starting_town, frontier, quiet]
+birthplace: 边境小镇
+attribute_ranges:
+  intelligence: {min: 8, max: 12}
+  spirit: {min: 9, max: 13}
+  strength: {min: 10, max: 14}
+  agility: {min: 10, max: 14}
+  perception: {min: 11, max: 15}
+  luck: {min: 10, max: 15}
+starting_resources:
+  gold: 10
+  reputation: 10
+  survival: 5
+growth_modifiers:
+  research: 0.0
+  adventure: 0.10
+  meditation: 0.05
+initial_talent_choices: 1
+initial_talent_pool: initial
+event_pool_tags: [town, frontier, rumor]
+effects:
+  - type: set_flag
+    key: origin.starting_town
+    value: true
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+ending_class: normal
+id: ending.normal.first_god_contained
+name: 第一道裂痕
+description: 第一邪神被解决，世界暂时避开了这次灾变。
+tags: [world, normal, slice, nessera]
+path: any
+priority: 90
+requirements:
+  all:
+    - type: flag
+      key: nessera_resolved
+      value: true
+text: 无星之喉的阴影从王都上空退去。世界没有因此得救，但至少又争取到了一些时间。
+---
+schema_version: 1
+kind: ending
+ending_scope: world
+ending_class: failure
+id: ending.failure.known_arrival
+name: 真名陨落
+description: 已知邪神真名，却仍未能在截止前阻止祂降临。
+tags: [world, failure, evil_god]
+path: any
+priority: 210
+requirements:
+  all:
+    - type: flag
+      key: world_ending_known_god
+      value: true
+text: 你知道了祂的名字，却没能阻止祂降临。世界记住了真名，也记住了你的失败。
+---
+schema_version: 1
+kind: ending
+ending_scope: life
+ending_class: life
+id: ending.life.promising_mage
+name: 尚未写完的法术书
+description: 你短暂的一生大部分都在研究魔法，图鉴里留下了许多未完成的批注。
+tags: [life, research, mage]
+life_tags: [research, mage]
+priority: 20
+requirements:
+  all:
+    - type: flag
+      key: studied_magic
+      value: true
+text: 你留下的法术书没有写完。后来的人翻到最后一页时，只看到一句潦草的批注：“也许还有另一种解法。”
+---
+schema_version: 1
+kind: ending
+ending_scope: life
+ending_class: life
+id: ending.life.quiet_mage
+name: 安静的法术师
+description: 你没有成为传奇，也没有被世界记住太久。
+tags: [life, ordinary, mage]
+life_tags: [ordinary, mage]
+priority: 0
+requirements: {}
+text: 你成了一名普通的法术师。世界在你离开后继续运转，偶尔有人会想起你施法时安静的样子。
+---
+schema_version: 1
+kind: talent
+id: talent.initial.element_seed
+name: 元素之种
+description: 你的魔力天然亲近元素，能够从最基础的火球开始理解破坏的形态。
+tags: [initial, element, fire]
+category: initial
+grade: D
+pool: initial
+attributes:
+  affinity: [intelligence]
+  affects: [elemental_power]
+settlement:
+  layer: additive
+  description: 初始智力提高，并自带火球术
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: grant_spell
+    spell: spell.element.fire.fireball
+---
+schema_version: 1
+kind: talent
+id: talent.initial.arcane_eye
+name: 奥术之眼
+description: 你能看见魔力流动中的缝隙，因此更容易理解奥术与规则。
+tags: [initial, arcane, perception]
+category: initial
+grade: D
+pool: initial
+attributes:
+  affinity: [intelligence, perception]
+  affects: [arcane_power, rule_events]
+settlement:
+  layer: additive
+  description: 初始智力和感知提高，并自带奥术飞弹
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: add_attribute
+    attribute: perception
+    value: 1
+  - type: grant_spell
+    spell: spell.arcane.arcane_missile
+---
+schema_version: 1
+kind: talent
+id: talent.initial.enchanting_blood
+name: 赋能血脉
+description: 你的血液本身就是增幅回路，精神越强，赋能法术越容易成形。
+tags: [initial, enchantment, spirit]
+category: initial
+grade: C
+pool: initial
+attributes:
+  affinity: [spirit]
+  affects: [enchantment_multiplier]
+settlement:
+  layer: additive
+  description: 初始精神提高，并自带魔力增幅
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+  - type: grant_spell
+    spell: spell.enchantment.mana_amplification
+---
+schema_version: 1
+kind: talent
+id: talent.initial.iron_body
+name: 钢铁之躯
+description: 你的身体比普通法师更结实，能够承受更多冒险中的伤害。
+tags: [initial, body, survival]
+category: initial
+grade: E
+pool: initial
+attributes:
+  affinity: [strength, agility]
+  affects: [hp, survival]
+settlement:
+  layer: additive
+  description: 初始力量和敏捷提高
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 2
+  - type: add_attribute
+    attribute: agility
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.fortune_thread
+name: 命运丝线
+description: 你总能比别人更早发现异常，也更常遇见不该遇见的东西。
+tags: [initial, luck, perception]
+category: initial
+grade: C
+pool: initial
+attributes:
+  affinity: [luck, perception]
+  affects: [rare_events, omen_discovery]
+settlement:
+  layer: additive
+  description: 初始幸运和感知提高
+effects:
+  - type: add_attribute
+    attribute: luck
+    value: 3
+  - type: add_attribute
+    attribute: perception
+    value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.ash_slime
+name: 灰烬史莱姆
+description: 在废弃矿坑中缓慢移动的灰色黏液生物，会吞食未熄灭的火种。
+tags: [monster, slime, ash]
+species: 史莱姆
+variant: 灰烬
+tier: 1
+elements: [fire]
+threat: 40
+mastery_drop: 0
+lore: 它们并不主动追击活人，但会附着在法术残留上继续燃烧。
+habitats: [雾浸矿坑, 废弃炉窑]
+encounter_texts:
+  - 潮湿矿道深处，一团灰烬史莱姆正沿着旧铁轨缓慢蠕动，体内还裹着未熄灭的炉渣。
+  - 你推开废弃炉窑的门，灰烬史莱姆从煤堆里隆起，像一团会呼吸的余烬。
+victory_texts:
+  - 你用连续的火球封住它的退路，最终将它烧成一地冷却的灰。
+  - 它的核心在第三次爆裂中碎开，黏稠灰烬顺着石缝流散。
+defeat_texts:
+  - 它突然扑上你的护盾，灼热灰烬钻进呼吸，你只能退出矿道。
+loot_texts:
+  - 你在炉渣中找到一枚仍有余温的火元素结晶。
+  - 你在灰堆里翻出半块刻着旧工匠铭文的铁片。
+---
+schema_version: 1
+kind: monster
+id: monster.goblin_scout
+name: 哥布林斥候
+description: 游荡在商道附近的瘦小怪物，擅长设伏和逃跑。
+tags: [monster, goblin, scout]
+species: 哥布林
+variant: 斥候
+tier: 2
+elements: [wind]
+threat: 70
+mastery_drop: 0
+lore: 单个斥候并不可怕，但它们很少独自出现。
+habitats: [商道岔口, 枯河峡谷]
+encounter_texts:
+  - 你经过商道岔口时，一支生锈的短箭擦着耳边飞过，哥布林斥候从路牌后探出头。
+  - 枯河峡谷的岩缝里传来尖细笑声，几只哥布林斥候正拖着偷来的货箱后退。
+victory_texts:
+  - 你用地形逼它离开掩体，最后一道法术截断了它的逃跑路线。
+  - 斥候试图钻入岩缝，却被你提前封住入口，只得丢下武器投降后逃走。
+defeat_texts:
+  - 它熟悉每一处暗道，在你调整法术时从背后偷袭，你只能带着伤撤离。
+loot_texts:
+  - 你在货箱里找到几枚沾着泥土的银币和一张破损委托单。
+  - 你从斥候遗留的皮袋里翻出一小瓶劣质恢复药剂。
+---
+schema_version: 1
+kind: monster
+id: monster.dire_wolf
+name: 荒原魔狼
+description: 被稀薄魔力侵蚀的巨狼，皮毛下会透出暗红色纹路。
+tags: [monster, wolf, magical]
+species: 魔狼
+variant: 荒原
+tier: 3
+elements: [thunder]
+threat: 110
+mastery_drop: 0
+lore: 它们会在夜晚围绕篝火徘徊，直到火焰彻底熄灭。
+habitats: [荒原营地, 赤纹丘陵]
+encounter_texts:
+  - 夜色落下后，荒原营地外的篝火突然暗了一瞬。荒原魔狼从逆光处走来，暗红纹路在皮毛下呼吸。
+  - 赤纹丘陵传来低沉的喉音，你回头时，荒原魔狼已经站在上风处，盯着你手里的火光。
+victory_texts:
+  - 你故意让火焰熄灭，在魔狼扑近的瞬间重新点燃，将它逼退并击倒。
+  - 魔狼绕着战场奔跑数圈，最终被奥术飞弹击中侧腹，倒进枯草里。
+defeat_texts:
+  - 魔狼咬碎护盾的一角，你借烟尘掩护逃出丘陵，直到天亮才停下。
+loot_texts:
+  - 你从魔狼颈间取下一枚被魔力烧黑的旧项圈。
+  - 你在狼巢附近找到几枚暗红色晶簇。
+---
+schema_version: 1
+kind: talent
+id: talent.level.20.baoquan_juequ
+name: 暴权攫取
+description: 每一次胜利都可以被转化为力量。冒险中击败敌人后积累暴权印记。
+tags: [level_node, adventure, plunder]
+category: level_node
+grade: B
+node_level: 20
+unique_per_run: true
+attributes:
+  affinity: [strength, agility, luck]
+  affects: [attributes, element_mastery, arcane_mastery]
+settlement:
+  layer: rule
+  description: 每 3 层暴权印记可选择一次属性或专精奖励
+effects: []
+---
+schema_version: 1
+kind: monster
+id: monster.mine_ghoul
+name: 矿坑食尸鬼
+description: 曾经是矿工，如今只在废弃矿坑深处徘徊的饥饿尸体。
+tags: [monster, undead, mine]
+species: 食尸鬼
+variant: 矿坑
+tier: 4
+elements: [ice]
+threat: 170
+mastery_drop: 1
+lore: 它们会模仿活人的咳嗽声，把救援者引向更深处的塌方。
+habitats: [塌陷矿井, 旧采石场]
+encounter_texts:
+  - 矿井深处传来和活人一样的咳嗽声。你转过弯，只看见矿坑食尸鬼正蹲在尸体旁抬起头。
+  - 旧采石场的支柱后面，食尸鬼用指甲一下一下划着岩壁，像在记录某种倒计时。
+victory_texts:
+  - 你用圣光般的明亮火焰烧断它身上的旧矿绳，食尸鬼终于停止了挣扎。
+  - 它扑向你时被落石砸中，你补上最后一击，将尸体重新埋回黑暗。
+defeat_texts:
+  - 它不知疼痛地扑上来，你被拖进塌方边缘，靠着护盾碎裂的声音才逃回地面。
+loot_texts:
+  - 你在它破旧工牌背后发现一页记录着矿脉走向的残图。
+  - 食尸鬼怀里的矿灯还亮着，灯芯里凝着一小撮幽蓝粉末。
+---
+schema_version: 1
+kind: monster
+id: monster.rune_construct
+name: 失控铭文构装体
+description: 古代法师留下的守卫构装体，铭文回路已经严重错乱。
+tags: [monster, construct, arcane]
+species: 铭文构装体
+variant: 失控
+tier: 5
+elements: [thunder]
+threat: 260
+mastery_drop: 1
+lore: 它们仍会执行几百年前的最后一条命令，只是已经无法分辨敌我。
+habitats: [沉没塔楼, 古代工坊]
+encounter_texts:
+  - 你踏入沉没塔楼时，墙上的铭文依次亮起。失控铭文构装体从水底站起，胸口重复播放着“禁止进入”。
+  - 古代工坊的传送阵突然启动，失控铭文构装体从断裂的阵纹中走出，举起已经不完整的石臂。
+victory_texts:
+  - 你避开正面冲击，击碎它胸口的核心铭文，构装体在警告声中缓缓跪下。
+  - 你用奥术改写它的最后指令，构装体停在水边，将门口让了出来。
+defeat_texts:
+  - 它的冲击把你的护盾连同石柱一起击碎，你只能顺着积水通道离开。
+loot_texts:
+  - 你从构装体核心中取出一枚仍能运转的铭文齿轮。
+  - 你在工坊残骸里找到一页古代法师留下的构造笔记。
+---
+schema_version: 1
+kind: monster
+id: monster.molten_lizard
+name: 熔核蜥蜴
+description: 以地脉余热为食的巨型蜥蜴，背部鳞甲下流动着熔岩。
+tags: [monster, reptile, fire]
+species: 蜥蜴
+variant: 熔核
+tier: 6
+elements: [fire]
+threat: 400
+mastery_drop: 1
+lore: 它们会伏在火山口边缘，伪装成一段冷却的岩脊。
+habitats: [熔岩裂谷, 地脉洞窟]
+encounter_texts:
+  - 熔岩裂谷的地面突然起伏，熔核蜥蜴从冷却岩壳下撑起身体，背脊裂开一道道橙红纹路。
+  - 洞窟深处的热浪先于怪物抵达。熔核蜥蜴从岩浆池里爬出，尾巴扫过岩壁，留下融化的沟痕。
+victory_texts:
+  - 你用冰霜压住它的核心，再以连续爆发击碎背甲，熔核蜥蜴终于伏在地面。
+  - 你避开熔岩吐息，把法术打进它颈侧的裂口，巨兽在震动中倒下。
+defeat_texts:
+  - 它喷出的熔流融化你的护盾，你被迫沿着冷却岩缝撤出裂谷。
+loot_texts:
+  - 你从熔核中取出一枚仍在发光的火焰结晶。
+  - 你剥下一片耐热鳞甲，鳞甲内侧刻着天然的火纹。
+---
+schema_version: 1
+kind: monster
+id: monster.frost_grave_banshee
+name: 霜墓女妖
+description: 守着冻土墓群的哀嚎亡魂，哭声会让空气结成冰晶。
+tags: [monster, undead, ice]
+species: 女妖
+variant: 霜墓
+epithet: 霜墓哀歌
+tier: 7
+elements: [ice]
+threat: 620
+mastery_drop: 2
+lore: 她们曾是墓园的守墓人，如今只记得不能让任何活人离开。
+habitats: [霜墓群, 冻结礼拜堂]
+encounter_texts:
+  - 霜墓群的墓碑同时结霜，霜墓女妖从白色雾气里浮现，哭声让脚下的雪变成锋利冰刺。
+  - 冻结礼拜堂的钟声没有响起，只有女妖的低声吟唱。彩窗上的圣像被冰层慢慢遮住。
+victory_texts:
+  - 你把火焰压成细线穿过冰雾，击中女妖胸口的墓石，她的哭声终于停下。
+  - 你用奥术封住礼拜堂的回音，女妖失去凭依，在霜风中碎裂。
+defeat_texts:
+  - 她的哭声穿透护盾，你听见自己的名字被冻结在空气里，只能退出墓群。
+loot_texts:
+  - 墓石中留下一枚冰蓝色的魂晶。
+  - 你在冻结的祭台上找到一截刻着古老祷词的冰骨。
+---
+schema_version: 1
+kind: monster
+id: monster.storm_colossus
+name: 雷暴巨像
+description: 由碎石与雷云构成的高阶元素造物，每一步都会引发落雷。
+tags: [monster, elemental, thunder]
+species: 巨像
+variant: 雷暴
+epithet: 裂天雷主
+tier: 8
+elements: [thunder]
+threat: 950
+mastery_drop: 2
+lore: 巨像胸口的雷核是数百次雷暴压缩而成的结果。
+habitats: [雷鸣高原, 破碎天穹]
+encounter_texts:
+  - 雷鸣高原上空没有云，却不断落下闪电。雷暴巨像从破碎的天穹下站起，胸口的雷核照亮整片荒原。
+  - 你刚踏上山脊，雷暴巨像便从石块中聚合而成，第一道落雷把身后的道路劈成焦土。
+victory_texts:
+  - 你引导两道雷击互相抵消，在巨像重组前击穿雷核，整片高原终于安静下来。
+  - 你以奥术切断巨像与雷云的联系，它失去支撑，塌落成一座普通的石丘。
+defeat_texts:
+  - 雷核爆发出的冲击撕开护盾，你被抛下山脊，借着风暴掩护撤离。
+loot_texts:
+  - 你从雷核碎片中提炼出一缕稳定的雷霆精华。
+  - 巨像残骸中嵌着一块天然雷纹石。
+---
+schema_version: 1
+kind: monster
+id: monster.sky_storm_lord
+name: 天穹风暴领主
+description: 盘踞在天空裂隙中的风暴支配者，掌控整片区域的疾风与雷云。
+tags: [monster, elemental, wind, boss]
+species: 风暴领主
+variant: 天穹
+epithet: 天穹暴君
+tier: 9
+elements: [wind]
+threat: 1500
+mastery_drop: 3
+lore: 它的存在本身就会改变气候，低阶飞行生物会自发追随它。
+habitats: [天空裂隙, 浮空遗迹]
+encounter_texts:
+  - 天空裂隙像伤口一样张开，天穹风暴领主从云层中降下。浮空遗迹的碎石在它周围排成环带。
+  - 云海被撕成螺旋，风暴领主悬在遗迹中央，脚下的城市第一次看见没有地平线的天空。
+victory_texts:
+  - 你穿过风暴眼，将全部法术压进领主的王冠。天穹第一次恢复成完整的蓝色。
+  - 你切断风暴领主与浮空遗迹的连接，庞大的身影在雷云中逐渐散去。
+defeat_texts:
+  - 风暴领主只挥动了一次翅膀，你便被抛入云海，只能借传送铭文勉强生还。
+loot_texts:
+  - 风暴消散后，你得到一枚仍在旋转的风之权柄碎片。
+  - 领主王冠上的风纹结晶落入你手中，周围的风声短暂静止。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.slime
+name: 史莱姆原型
+description: 由残留魔力与环境杂质凝聚成的软体怪物。
+tags: [archetype, slime]
+species: 史莱姆
+element_sets:
+  - [fire]
+  - [ice]
+  - [fire, wind]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [焚世黏形体, 霜墓吞噬者, 雷鸣腐潮, 风蚀母体]
+base_threat: 40
+habitats: [废弃矿坑, 潮湿洞窟, 雾浸林地]
+encounter_texts:
+  - 你抵达{habitat}时，一团{variant}{species}正沿着石缝缓慢移动，体内不时闪过{elements}的光。
+  - 前方的积水忽然鼓起，{variant}{species}从泥层里升起，挡住了通往深处的道路。
+victory_texts:
+  - 你封住它的核心，{variant}{species}在最后一次膨胀后塌落成一滩冷却残渣。
+  - 你借地形迫使它分裂，再用连续施法逐个击碎残片。
+defeat_texts:
+  - 它的躯体突然分裂包住你的护盾，你只能退出{habitat}。
+loot_texts:
+  - 你从残骸中凝出一小枚元素结晶。
+  - 你在黏稠残渣里找到一块尚未被腐蚀的旧徽章。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.goblin
+name: 哥布林原型
+description: 群居、狡猾且擅长利用地形的低阶类人怪物。
+tags: [archetype, goblin]
+species: 哥布林
+element_sets:
+  - [wind]
+  - [thunder]
+  - [wind, fire]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [掠风酋长, 雷牙猎王, 灰烬掠夺者, 双潮督军]
+base_threat: 55
+habitats: [商道岔口, 枯河峡谷, 废弃哨塔]
+encounter_texts:
+  - 你走进{habitat}，几名{variant}{species}从掩体后散开，手持带有{elements}气息的粗糙武器。
+  - 岩壁后响起尖细的号角声，{variant}{species}把陷阱绳拉紧，逼你停在道路中央。
+victory_texts:
+  - 你击溃了为首者，其余{variant}{species}四散逃入荒野。
+  - 你切断它们布置的陷阱，用一次爆发将队形彻底打散。
+defeat_texts:
+  - 它们用连续陷阱拖慢你的施法，你只能放弃目标撤回。
+loot_texts:
+  - 你在废弃营地中找到一张画着补给路线的地图。
+  - 你从战利品堆里捡出几枚仍能使用的魔力弹丸。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.wolf
+name: 魔狼原型
+description: 受魔力侵蚀后拥有元素纹路的群猎野兽。
+tags: [archetype, wolf]
+species: 魔狼
+element_sets:
+  - [thunder]
+  - [ice]
+  - [thunder, wind]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [裂月狼王, 霜原猎主, 雷牙灾兽, 风暴吞噬者]
+base_threat: 75
+habitats: [荒原营地, 赤纹丘陵, 冻结针叶林]
+encounter_texts:
+  - "{variant}{species}从{habitat}的逆光处走来，皮毛下的{elements}纹路随着呼吸明灭。"
+  - 你先听见低沉的喉音，随后才发现整片灌木里都亮起了{variant}{species}的眼睛。
+victory_texts:
+  - 狼群在头狼倒下后失去战意，你趁势击退最后的追击者。
+  - 你用爆发法术截断头狼的冲锋路线，兽群终于退入黑暗。
+defeat_texts:
+  - 狼群轮番冲击护盾，你被迫点燃周围草木才得以脱身。
+loot_texts:
+  - 你从狼巢中找到一枚被魔力磨亮的兽牙。
+  - 你在头狼颈间发现一只刻有旧猎人记号的项圈。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.ghoul
+name: 食尸鬼原型
+description: 被死气和饥饿驱动的亡者，常在废墟与墓地徘徊。
+tags: [archetype, undead, ghoul]
+species: 食尸鬼
+element_sets:
+  - [ice]
+  - [wind]
+  - [ice, thunder]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [食墓哀王, 冻骨行者, 雷尸主教, 风葬吞骸者]
+base_threat: 90
+habitats: [塌陷矿井, 旧采石场, 无名墓群]
+encounter_texts:
+  - "{habitat}深处传来模仿活人的咳嗽声，{variant}{species}从墓碑后抬起头，{elements}气息沿着指骨流动。"
+  - 你踏过破碎石板时，{variant}{species}突然从阴影里站起，空洞眼窝中亮起元素微光。
+victory_texts:
+  - 你烧断它身上的残余束缚，{variant}{species}终于倒回土中。
+  - 你用连续打击阻止它重新站起，直到最后一块骨头停止颤动。
+defeat_texts:
+  - 它不知疼痛地抱住你的护盾，你只能放弃路径并撤回地面。
+loot_texts:
+  - 你从残破衣袋里翻出一页被血浸透的墓志铭。
+  - 你在灰烬中找到一枚仍带冷意的骨环。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.construct
+name: 铭文构装体原型
+description: 由古代法师制造、仍在执行失效命令的魔力机械。
+tags: [archetype, construct]
+species: 铭文构装体
+element_sets:
+  - [thunder]
+  - [fire]
+  - [thunder, ice]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [万法残响机, 焰心守卫, 霜雷审判者, 风核巡行者]
+base_threat: 120
+habitats: [沉没塔楼, 古代工坊, 封印回廊]
+encounter_texts:
+  - "{habitat}的铭文依次亮起，{variant}{species}从积水中站起，胸口重复播放着禁止进入的警告。"
+  - 你触碰旧机关后，{variant}{species}从墙内走出，{elements}纹路沿着断裂的石臂重新接通。
+victory_texts:
+  - 你击碎胸口核心，{variant}{species}在最后的警告声中缓缓跪下。
+  - 你改写了它的最后一条指令，构装体让开道路，眼中的光逐渐熄灭。
+defeat_texts:
+  - 它的冲击将护盾与石柱一同击碎，你只能顺着侧廊撤离。
+loot_texts:
+  - 你取出一枚仍能运转的铭文齿轮。
+  - 你在构造体残骸中找到半页古代设计图。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.lizard
+name: 熔核蜥蜴原型
+description: 栖息在高温环境中的大型爬行类魔兽。
+tags: [archetype, reptile]
+species: 熔核蜥蜴
+element_sets:
+  - [fire]
+  - [ice]
+  - [fire, thunder]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [地脉焚主, 冻火暴君, 雷鳞灾蜥, 风裂巨蜥]
+base_threat: 170
+habitats: [熔岩裂谷, 地脉洞窟, 赤热盆地]
+encounter_texts:
+  - "{habitat}的地面突然起伏，{variant}{species}从冷却岩壳下撑起身体，背脊裂开{elements}纹路。"
+  - 热浪先于怪物抵达，{variant}{species}从岩壁后爬出，尾巴扫过地面留下融化沟痕。
+victory_texts:
+  - 你压住它的核心并击碎背甲，巨兽终于伏在地面。
+  - 你避开吐息，把法术打进颈侧裂口，{variant}{species}在震动中倒下。
+defeat_texts:
+  - 它喷出的元素熔流融化护盾，你被迫沿着冷却岩缝撤退。
+loot_texts:
+  - 你从熔核中取出一枚仍在发光的结晶。
+  - 你剥下一片耐热鳞甲，内侧刻着天然元素纹路。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.banshee
+name: 霜墓女妖原型
+description: 被执念束缚的高阶亡魂，哭声会让环境元素失控。
+tags: [archetype, undead, banshee]
+species: 女妖
+element_sets:
+  - [ice]
+  - [thunder]
+  - [ice, wind]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [霜墓哀歌, 冻魂女主, 雷哭寡妇, 风葬夜莺]
+base_threat: 260
+habitats: [霜墓群, 冻结礼拜堂, 风蚀陵园]
+encounter_texts:
+  - "{habitat}的墓碑同时结霜，{variant}{species}从白雾里浮现，哭声让{elements}在空中凝结。"
+  - 礼拜堂的钟声没有响起，只有{variant}{species}的低声吟唱，彩窗上的圣像被元素纹路慢慢覆盖。
+victory_texts:
+  - 你把爆发压成细线穿过雾气，击中女妖胸口的墓石，哭声终于停下。
+  - 你封住回音，女妖失去凭依，在元素风暴中碎裂。
+defeat_texts:
+  - 她的哭声穿透护盾，你只能退出墓群。
+loot_texts:
+  - 墓石中留下一枚冰蓝色魂晶。
+  - 你在祭台上找到一截刻着古老祷词的骨片。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.colossus
+name: 雷暴巨像原型
+description: 由碎石与雷云构成的高阶元素造物。
+tags: [archetype, elemental, colossus]
+species: 巨像
+element_sets:
+  - [thunder]
+  - [fire]
+  - [thunder, wind]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [裂天雷主, 熔岩山王, 风暴裁决者, 双极天灾]
+base_threat: 400
+habitats: [雷鸣高原, 破碎天穹, 浮空岩岛]
+encounter_texts:
+  - "{habitat}上空没有云，却不断落下闪电。{variant}{species}从破碎地形中站起，胸口的{elements}核心照亮荒原。"
+  - 你刚踏上山脊，{variant}{species}便从石块中聚合而成，第一道冲击把身后的道路劈成焦土。
+victory_texts:
+  - 你引导两股元素洪流互相抵消，在巨像重组前击穿核心。
+  - 你切断巨像与环境的联系，它失去支撑，塌落成普通石丘。
+defeat_texts:
+  - 核心爆发的冲击撕开护盾，你被抛下山脊，只能借风暴掩护撤离。
+loot_texts:
+  - 你从核心碎片中提炼出一缕稳定元素精华。
+  - 巨像残骸中嵌着一块天然元素纹石。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.storm_lord
+name: 风暴领主原型
+description: 支配大范围天象的顶尖元素魔兽。
+tags: [archetype, elemental, lord]
+species: 风暴领主
+element_sets:
+  - [wind]
+  - [thunder]
+  - [wind, ice]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [天穹暴君, 云海牧主, 雷风之王, 极夜风暴]
+base_threat: 620
+habitats: [天空裂隙, 浮空遗迹, 无光云海]
+encounter_texts:
+  - "{habitat}像伤口一样张开，{variant}{species}从云层中降下，周围碎石排成环带，{elements}风暴吞没地平线。"
+  - 云海被撕成螺旋，{variant}{species}悬在遗迹中央，整片天空都随着它的呼吸改变颜色。
+victory_texts:
+  - 你穿过风暴眼，将全部法术压进领主的王冠，天穹终于恢复成完整的蓝色。
+  - 你切断它与浮空遗迹的连接，庞大身影在元素云中逐渐散去。
+defeat_texts:
+  - 领主只挥动了一次翅膀，你便被抛入云海，只能借传送铭文勉强生还。
+loot_texts:
+  - 风暴消散后，你得到一枚仍在旋转的元素权柄碎片。
+  - 领主王冠上的纹晶落入你手中，周围风声短暂静止。
+---
+schema_version: 1
+kind: monster_archetype
+id: monster_archetype.abyss_worm
+name: 深渊蠕虫原型
+description: 潜伏在地底与深渊裂隙中的巨型环节魔兽。
+tags: [archetype, abyss, worm]
+species: 深渊蠕虫
+element_sets:
+  - [ice]
+  - [fire]
+  - [ice, thunder]
+variant_names: [灰烬, 霜蚀, 雷鸣, 狂风]
+title_pool: [地心吞主, 冻渊长虫, 雷穴灾蠕, 风蚀巨环]
+base_threat: 800
+habitats: [地底裂隙, 无光深渊, 冻结地脉]
+encounter_texts:
+  - "{habitat}传来岩层被挤碎的声音，{variant}{species}从裂缝中探出巨大的环节身躯，{elements}气息沿着甲壳蔓延。"
+  - 地面突然塌陷，你落入{habitat}，{variant}{species}正在下方等待，环形口器遮住了所有退路。
+victory_texts:
+  - 你连续击碎它的环节甲壳，巨虫在深渊边缘抽搐着沉入黑暗。
+  - 你把全部魔力灌入伤口，{variant}{species}终于停止翻涌，地脉重新安静。
+defeat_texts:
+  - 它撞塌了整段通道，你用最后一点魔力撑住落石才逃回地面。
+loot_texts:
+  - 你从甲壳缝隙中取出一枚温热的地脉结晶。
+  - 深渊蠕虫的旧伤里卡着一件古代法师遗失的护符。
+---
+schema_version: 1
+kind: talent
+id: talent.initial.spark
+name: 微光亲和
+description: 你对微弱魔力有天然的敏感，學習基础法术时更轻松。
+tags: [initial, magic, intelligence]
+category: initial
+grade: F
+pool: initial
+attributes:
+  affinity: [intelligence]
+  affects: [research]
+settlement:
+  layer: additive
+  description: 初始智力 +1
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.sturdy
+name: 学徒体质
+description: 长期搬书和整理材料让你比同龄法师更结实。
+tags: [initial, body]
+category: initial
+grade: F
+pool: initial
+attributes:
+  affinity: [strength]
+  affects: [hp]
+settlement:
+  layer: additive
+  description: 初始力量 +1
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.quick_hands
+name: 灵巧手势
+description: 你施法时手势稳定，临场反应比多数人更快。
+tags: [initial, agility]
+category: initial
+grade: F
+pool: initial
+attributes:
+  affinity: [agility]
+  affects: [adventure]
+settlement:
+  layer: additive
+  description: 初始敏捷 +1
+effects:
+  - type: add_attribute
+    attribute: agility
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.calm_mind
+name: 静心
+description: 你能在嘈杂环境中迅速进入冥想状态。
+tags: [initial, spirit, meditation]
+category: initial
+grade: E
+pool: initial
+attributes:
+  affinity: [spirit]
+  affects: [meditation]
+settlement:
+  layer: additive
+  description: 初始精神 +2
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.eagle_eye
+name: 鹰眼
+description: 你更容易发现藏在细节里的异常。
+tags: [initial, perception]
+category: initial
+grade: E
+pool: initial
+attributes:
+  affinity: [perception]
+  affects: [omen_discovery]
+settlement:
+  layer: additive
+  description: 初始感知 +2
+effects:
+  - type: add_attribute
+    attribute: perception
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.coin_luck
+name: 铜币好运
+description: 你总能在最糟糕的时机捡到一点小运气。
+tags: [initial, luck]
+category: initial
+grade: E
+pool: initial
+attributes:
+  affinity: [luck]
+  affects: [rare_events]
+settlement:
+  layer: additive
+  description: 初始幸运 +2
+effects:
+  - type: add_attribute
+    attribute: luck
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.spell_memory
+name: 法术记忆
+description: 你能同时记住更多法术结构，也更容易理解施法步骤。
+tags: [initial, intelligence, spirit]
+category: initial
+grade: D
+pool: initial
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [research, spell_discovery]
+settlement:
+  layer: additive
+  description: 初始智力 +1、精神 +1
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 1
+  - type: add_attribute
+    attribute: spirit
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.duelist
+name: 决斗直觉
+description: 你习惯在危险逼近前判断退路和出手时机。
+tags: [initial, agility, perception]
+category: initial
+grade: D
+pool: initial
+attributes:
+  affinity: [agility, perception]
+  affects: [survival, adventure]
+settlement:
+  layer: additive
+  description: 初始敏捷 +1、感知 +1
+effects:
+  - type: add_attribute
+    attribute: agility
+    value: 1
+  - type: add_attribute
+    attribute: perception
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.element_affinity
+name: 元素亲和
+description: 元素魔力会主动回应你的呼唤，使元素法术更容易成形。
+tags: [initial, element, intelligence]
+category: initial
+grade: C
+pool: initial
+attributes:
+  affinity: [intelligence]
+  affects: [elemental_power]
+settlement:
+  layer: additive
+  description: 初始智力 +2，并自带火球术
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: grant_spell
+    spell: spell.element.fire.fireball
+---
+schema_version: 1
+kind: talent
+id: talent.initial.arcane_resonance
+name: 奥术共鸣
+description: 你的精神与奥术规则产生共鸣，学习高阶奥术时更有优势。
+tags: [initial, arcane, intelligence, spirit]
+category: initial
+grade: B
+pool: initial
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [arcane_power, research]
+settlement:
+  layer: additive
+  description: 初始智力 +2、精神 +1
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: add_attribute
+    attribute: spirit
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.mana_body
+name: 魔力之躯
+description: 魔力在体内自然循环，强化精神与身体承受能力。
+tags: [initial, spirit, strength]
+category: initial
+grade: A
+pool: initial
+attributes:
+  affinity: [spirit, strength]
+  affects: [hp, enchantment_multiplier]
+settlement:
+  layer: additive
+  description: 初始精神 +2、力量 +1
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+  - type: add_attribute
+    attribute: strength
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.fate_whisper
+name: 命运低语
+description: 你偶尔能听见命运经过时留下的回声。
+tags: [initial, luck, perception]
+category: initial
+grade: S
+pool: initial
+attributes:
+  affinity: [luck, perception]
+  affects: [omen_discovery, rare_events]
+settlement:
+  layer: additive
+  description: 初始幸运 +2、感知 +2
+effects:
+  - type: add_attribute
+    attribute: luck
+    value: 2
+  - type: add_attribute
+    attribute: perception
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.worldline_child
+name: 世界线之子
+description: 你的一生似乎被某种更大的规则偏爱着。
+tags: [initial, intelligence, spirit, luck]
+category: initial
+grade: SS
+pool: initial
+attributes:
+  affinity: [intelligence, spirit, luck]
+  affects: [all_magic, rare_events]
+settlement:
+  layer: additive
+  description: 初始智力 +3、精神 +3、幸运 +1
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 3
+  - type: add_attribute
+    attribute: spirit
+    value: 3
+  - type: add_attribute
+    attribute: luck
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.special.great_creation
+name: 大创造术
+description: 创造神赋予的唯一 SSS 级天赋，能够改写世界的底层规则。
+tags: [special, great_creation, sss]
+category: special
+grade: SSS
+attributes:
+  affinity: [all]
+  affects: [world_rules]
+settlement:
+  layer: rule
+  description: 解锁大创造术进度与规则级能力
+effects: []
+---
+schema_version: 1
+kind: talent
+id: talent.initial.wasteland_star_body
+name: 荒古星躯
+description: 肉身如古老星辰般沉重，魔力与血气互相淬炼，是极少数能同时承载元素与近战的体质。
+tags: [initial, constitution, body, star]
+category: initial
+grade: SS
+pool: initial
+attributes:
+  affinity: [strength, spirit, intelligence]
+  affects: [hp, all_magic, survival]
+settlement:
+  layer: additive
+  description: 初始力量 +3、精神 +2、智力 +1
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 3
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+  - type: add_attribute
+    attribute: intelligence
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.sky_dominion_bone
+name: 苍穹霸骨
+description: 骨骼中天生刻着支配战场的纹路，越是正面对抗，越能激发身体潜能。
+tags: [initial, constitution, body, combat]
+category: initial
+grade: S
+pool: initial
+attributes:
+  affinity: [strength, agility]
+  affects: [hp, adventure, survival]
+settlement:
+  layer: additive
+  description: 初始力量 +4、敏捷 +2
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 4
+  - type: add_attribute
+    attribute: agility
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.primordial_law_womb
+name: 先天法胎
+description: 尚未出生时便与魔力法则相合，施法不是学习，而更像回忆。
+tags: [initial, constitution, arcane, intelligence]
+category: initial
+grade: SS
+pool: initial
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [arcane_power, research]
+settlement:
+  layer: additive
+  description: 初始智力 +3、精神 +3
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 3
+  - type: add_attribute
+    attribute: spirit
+    value: 3
+---
+schema_version: 1
+kind: talent
+id: talent.initial.blazing_sun_vein
+name: 烈阳神脉
+description: 体内流动着近似太阳的炽热魔力，火焰与雷霆会主动回应你。
+tags: [initial, constitution, fire, thunder]
+category: initial
+grade: S
+pool: initial
+attributes:
+  affinity: [intelligence, spirit]
+  affects: [elemental_power, fire, thunder]
+settlement:
+  layer: additive
+  description: 初始智力 +2、精神 +1，并自带火球术
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: add_attribute
+    attribute: spirit
+    value: 1
+  - type: grant_spell
+    spell: spell.element.fire.fireball
+---
+schema_version: 1
+kind: talent
+id: talent.initial.cold_moon_marrow
+name: 太阴月髓
+description: 精神深处有一轮永远不落的冷月，擅长控制、感知与精神抗性。
+tags: [initial, constitution, ice, spirit]
+category: initial
+grade: S
+pool: initial
+attributes:
+  affinity: [spirit, perception]
+  affects: [mental_resistance, omen_discovery]
+settlement:
+  layer: additive
+  description: 初始精神 +3、感知 +1
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 3
+  - type: add_attribute
+    attribute: perception
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.chaos_mana_body
+name: 混沌灵体
+description: 多种相互排斥的魔力在你体内保持微妙平衡，使不同元素能够共存。
+tags: [initial, constitution, chaos, elements]
+category: initial
+grade: SS
+pool: initial
+attributes:
+  affinity: [intelligence, spirit, luck]
+  affects: [multi_element, rare_events]
+settlement:
+  layer: additive
+  description: 初始智力 +2、精神 +2、幸运 +2
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 2
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+  - type: add_attribute
+    attribute: luck
+    value: 2
+---
+schema_version: 1
+kind: talent
+id: talent.initial.myriad_life_sacred_womb
+name: 万灵圣胎
+description: 生命力异常旺盛，对植物、野兽与治愈类魔力有天然亲和。
+tags: [initial, constitution, life, survival]
+category: initial
+grade: A
+pool: initial
+attributes:
+  affinity: [spirit, perception, strength]
+  affects: [hp, survival, healing]
+settlement:
+  layer: additive
+  description: 初始精神 +2、感知 +2、力量 +1
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 2
+  - type: add_attribute
+    attribute: perception
+    value: 2
+  - type: add_attribute
+    attribute: strength
+    value: 1
+---
+schema_version: 1
+kind: talent
+id: talent.initial.fiendish_demon_body
+name: 天妖魔躯
+description: 血脉中潜伏着不属于人类的兽性，身体会在危险中本能地强化。
+tags: [initial, constitution, monster, body]
+category: initial
+grade: S
+pool: initial
+attributes:
+  affinity: [strength, agility]
+  affects: [hp, adventure, survival]
+settlement:
+  layer: additive
+  description: 初始力量 +3、敏捷 +3
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 3
+  - type: add_attribute
+    attribute: agility
+    value: 3
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.old_bridge_diviner
+name: 旧桥占卜师
+description: 你在旧桥下遇到一位蒙眼占卜师。她没有收钱，只提醒你最近不要相信会重复第二次的声音。
+tags: [wander, divination, omen]
+perception_gain: 0.3
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.market_argument
+name: 集市争吵
+description: 两个商贩为了最后一批盐吵了起来。你顺手调停，摊主塞给你一枚磨旧的铜币。
+tags: [wander, market, town]
+perception_gain: 0.2
+luck_gain: 0.2
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.tavern_rumor
+name: 酒馆传闻
+description: 酒馆里有人谈论矿井深处的锻打声。你没有插话，但把每个细节都记了下来。
+tags: [wander, tavern, rumor]
+perception_gain: 0.4
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.funeral_procession
+name: 城外送葬队
+description: 一支没有尸体的送葬队从城外经过。队伍末尾的人回头看了你一眼。
+tags: [wander, funeral, omen]
+perception_gain: 0.5
+luck_gain: 0.0
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.river_fisher
+name: 河岸渔夫
+description: 渔夫从河里捞起一只空瓶子，瓶塞上刻着你从未见过的星图。
+tags: [wander, river, mystery]
+perception_gain: 0.3
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.abandoned_bell_tower
+name: 废弃钟楼
+description: 废弃钟楼在无风的午后响了一声。你循声上楼，只看见地板上迅速消失的盐迹。
+tags: [wander, tower, omen]
+perception_gain: 0.4
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.black_cat_note
+name: 黑猫纸条
+description: 一只黑猫把沾着雨水的纸条放在你脚边，纸条上只有一句“不要回头”。
+tags: [wander, cat, omen]
+perception_gain: 0.3
+luck_gain: 0.2
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.apprentice_duel
+name: 学徒切磋
+description: 两名学院学徒在广场切磋法术。你在旁观中看出了他们都没有注意到的施法破绽。
+tags: [wander, academy, spell]
+perception_gain: 0.3
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.night_light
+name: 夜半灯火
+description: 深夜的巷口亮着一盏不该存在的灯。你走近时灯灭了，地上留下一小片温热灰烬。
+tags: [wander, night, mystery]
+perception_gain: 0.4
+luck_gain: 0.1
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.ranger_tracks
+name: 巡林人足迹
+description: 你在林边发现一串绕开所有陷阱的脚印。脚印最终消失在一棵空心树前。
+tags: [wander, forest, mystery]
+perception_gain: 0.3
+luck_gain: 0.2
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.traveling_caravan
+name: 流动商队
+description: 一支流动商队带你看了来自远方的奇物。你挑中最不起眼的一件，商队主人却笑了。
+tags: [wander, caravan, treasure]
+perception_gain: 0.2
+luck_gain: 0.4
+---
+schema_version: 1
+kind: wander_story
+id: wander_story.graveyard_bell
+name: 墓园钟声
+description: 墓园方向传来一声钟响，但那里已经几十年没有钟了。
+tags: [wander, graveyard, omen]
+perception_gain: 0.5
+luck_gain: 0.0
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.apprentice_focus
+name: 学徒专注符
+description: 刻着基础聚魔纹的护符，可直接提升最终魔法战力。
+tags: [shop, artifact, combat]
+item_type: artifact
+item_grade: IRON
+price: 20
+effects:
+  - type: add_combat_power
+    value: 5
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.ember_charm
+name: 余烬护符
+description: 温热的火元素护符，使火焰法术更容易凝聚。
+tags: [shop, artifact, fire]
+item_type: artifact
+item_grade: MITHRIL
+price: 35
+effects:
+  - type: add_combat_power
+    value: 10
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.arcane_lens
+name: 奥术棱镜
+description: 经过打磨的魔力晶片，能放大奥术法术的有效输出。
+tags: [shop, artifact, arcane]
+item_type: artifact
+item_grade: ASTRAL
+price: 40
+effects:
+  - type: add_combat_power
+    value: 12
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.enchantment_ring
+name: 赋能指环
+description: 指环内侧刻着增幅回路，使赋能法术更容易形成完整循环。
+tags: [shop, artifact, enchantment]
+item_type: artifact
+item_grade: DRAGON
+price: 45
+effects:
+  - type: add_combat_power
+    value: 15
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.battle_totem
+name: 战力图腾
+description: 古代军团使用的微型战旗，能稳定提升战斗结算。
+tags: [shop, artifact, combat]
+item_type: artifact
+item_grade: DRAGON
+price: 80
+effects:
+  - type: add_combat_power
+    value: 25
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.mind_potion
+name: 明心魔药
+description: 饮用后永久提升 1 点智力。
+tags: [shop, potion, intelligence]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: intelligence
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.spirit_potion
+name: 凝神魔药
+description: 饮用后永久提升 1 点精神。
+tags: [shop, potion, spirit]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: spirit
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.strength_potion
+name: 强身魔药
+description: 饮用后永久提升 1 点力量。
+tags: [shop, potion, strength]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: strength
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.agility_potion
+name: 疾行魔药
+description: 饮用后永久提升 1 点敏捷。
+tags: [shop, potion, agility]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: agility
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.perception_potion
+name: 洞察魔药
+description: 饮用后永久提升 1 点感知。
+tags: [shop, potion, perception]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: perception
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.luck_potion
+name: 幸运魔药
+description: 饮用后永久提升 1 点幸运。
+tags: [shop, potion, luck]
+item_type: potion
+price: 30
+effects:
+  - type: add_attribute
+    attribute: luck
+    value: 1
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.iron_ward
+name: 铁誓护符
+description: 铁铸级护符，表面刻着简单而坚固的防御铭文。
+tags: [shop, artifact, combat, iron]
+item_type: artifact
+item_grade: IRON
+price: 25
+effects:
+  - type: add_combat_power
+    value: 7
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.rough_staff
+name: 粗制魔杖
+description: 做工粗糙但导魔稳定的短杖，适合刚开始冒险的法师。
+tags: [shop, artifact, combat, iron]
+item_type: artifact
+item_grade: IRON
+price: 22
+effects:
+  - type: add_combat_power
+    value: 6
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.mithril_ring
+name: 秘银法环
+description: 秘银级法环，能够承受更复杂的魔力回路。
+tags: [shop, artifact, combat, mithril]
+item_type: artifact
+item_grade: MITHRIL
+price: 40
+effects:
+  - type: add_combat_power
+    value: 13
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.wind_cloak
+name: 风语披风
+description: 披风上的风纹会在战斗中自动调整魔力流向。
+tags: [shop, artifact, combat, mithril]
+item_type: artifact
+item_grade: MITHRIL
+price: 38
+effects:
+  - type: add_combat_power
+    value: 11
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.starlight_crown
+name: 星辉冠冕
+description: 星辉级冠冕，内部封存着一小片不会熄灭的星光。
+tags: [shop, artifact, combat, astral]
+item_type: artifact
+item_grade: ASTRAL
+price: 60
+effects:
+  - type: add_combat_power
+    value: 20
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.moon_pendant
+name: 月蚀吊坠
+description: 月蚀之夜锻造的吊坠，能稳定高阶施法时的精神波动。
+tags: [shop, artifact, combat, astral]
+item_type: artifact
+item_grade: ASTRAL
+price: 55
+effects:
+  - type: add_combat_power
+    value: 18
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.dragon_seal
+name: 龙曜战印
+description: 龙曜级战印，只有高阶法师才能完全驾驭其中的魔力。
+tags: [shop, artifact, combat, dragon]
+item_type: artifact
+item_grade: DRAGON
+price: 100
+effects:
+  - type: add_combat_power
+    value: 30
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.dragon_heart
+name: 古龙心核
+description: 从古老龙骸中取出的心核，蕴含近乎暴烈的战力增幅。
+tags: [shop, artifact, combat, dragon]
+item_type: artifact
+item_grade: DRAGON
+price: 130
+effects:
+  - type: add_combat_power
+    value: 40
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.apprentice_ring
+name: 见习者戒指
+description: 学院发给见习法师的普通戒指，能略微稳定魔力输出。
+tags: [shop, artifact, combat, iron]
+item_type: artifact
+item_grade: IRON
+price: 15
+effects:
+  - type: add_combat_power
+    value: 4
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.iron_bracer
+name: 铁纹护腕
+description: 内侧刻有铁纹的护腕，能让施法动作保持稳定。
+tags: [shop, artifact, combat, iron]
+item_type: artifact
+item_grade: IRON
+price: 25
+effects:
+  - type: add_combat_power
+    value: 8
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.mithril_brooch
+name: 月银胸针
+description: 秘银打造的胸针，能在夜间自动汇聚周围魔力。
+tags: [shop, artifact, combat, mithril]
+item_type: artifact
+item_grade: MITHRIL
+price: 42
+effects:
+  - type: add_combat_power
+    value: 14
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.mithril_boots
+name: 秘银战靴
+description: 轻而坚固的秘银战靴，适合需要频繁移动的冒险者。
+tags: [shop, artifact, combat, mithril]
+item_type: artifact
+item_grade: MITHRIL
+price: 40
+effects:
+  - type: add_combat_power
+    value: 12
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.star_shawl
+name: 星界披肩
+description: 披肩表面流动着遥远的星光，能提高高阶魔力的稳定性。
+tags: [shop, artifact, combat, astral]
+item_type: artifact
+item_grade: ASTRAL
+price: 65
+effects:
+  - type: add_combat_power
+    value: 22
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.glow_codex
+name: 辉光法典
+description: 页面会自动浮现魔力注解的星辉法典。
+tags: [shop, artifact, combat, astral]
+item_type: artifact
+item_grade: ASTRAL
+price: 70
+effects:
+  - type: add_combat_power
+    value: 24
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.dragon_ring
+name: 龙息指环
+description: 指环中封存着一缕龙息，能让法术在短时间内变得更加暴烈。
+tags: [shop, artifact, combat, dragon]
+item_type: artifact
+item_grade: DRAGON
+price: 110
+effects:
+  - type: add_combat_power
+    value: 35
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.dragon_guard
+name: 龙鳞护心
+description: 用龙鳞打造的护心镜，能承受极强反噬。
+tags: [shop, artifact, combat, dragon]
+item_type: artifact
+item_grade: DRAGON
+price: 140
+effects:
+  - type: add_combat_power
+    value: 45
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.demigod_blood_crystal
+name: 半神血晶
+description: 半神遗骸中凝结的血晶，只有高阶法师才能承受其力量。
+tags: [shop, artifact, combat, demigod]
+item_type: artifact
+item_grade: DEMIGOD
+price: 240
+effects:
+  - type: add_combat_power
+    value: 65
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.divine_fragment
+name: 神性残片
+description: 从破碎神格中剥离的残片，蕴含超越凡俗的魔力。
+tags: [shop, artifact, combat, demigod]
+item_type: artifact
+item_grade: DEMIGOD
+price: 280
+effects:
+  - type: add_combat_power
+    value: 75
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.fate_crown
+name: 命运王冠
+description: 半神级的冠冕，戴上后能看见魔力流向中最危险的分岔。
+tags: [shop, artifact, combat, demigod]
+item_type: artifact
+item_grade: DEMIGOD
+price: 320
+effects:
+  - type: add_combat_power
+    value: 85
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.creation_shard
+name: 创世碎片
+description: 神级物品，疑似来自世界诞生之初的规则残片。
+tags: [shop, artifact, combat, god]
+item_type: artifact
+item_grade: GOD
+required_talent: talent.initial.divine_insight
+price: 500
+effects:
+  - type: add_combat_power
+    value: 120
+---
+schema_version: 1
+kind: shop_item
+id: shop_item.god_king_sigil
+name: 神王之证
+description: 神级印记，只有接近神话领域的法师才能驾驭。
+tags: [shop, artifact, combat, god]
+item_type: artifact
+item_grade: GOD
+required_talent: talent.initial.divine_insight
+price: 650
+effects:
+  - type: add_combat_power
+    value: 150
+---
+schema_version: 1
+kind: talent
+id: talent.initial.divine_insight
+name: 神性辨识
+description: 你能辨认神器上残留的神性纹路，因此有资格与神级物品建立联系。
+tags: [initial, divine, shop, perception]
+category: initial
+grade: SS
+pool: initial
+attributes:
+  affinity: [perception, spirit]
+  affects: [shop_access, omen_discovery]
+settlement:
+  layer: rule
+  description: 解锁神级物品购买资格
+effects:
+  - type: add_attribute
+    attribute: perception
+    value: 1
+---
+schema_version: 1
+kind: event
+id: event.system.special.divine_insight
+name: 系统特殊机遇·神性残响
+description: 历史投影散去后，系统在你的感知中捕捉到一缕不属于现实的神性纹路。它询问你是否愿意接受鉴定。
+tags: [special_opportunity, system, divine, talent]
+event_type: life
+once: true
+weight: 1
+cooldown_months: 0
+trigger:
+  all:
+    - type: has_flag
+      key: nessera_projection_seen
+      value: true
+    - not:
+        type: has_talent
+        talent: talent.initial.divine_insight
+choices:
+  - id: accept
+    text: 接受系统鉴定
+    requirements: {}
+    effects:
+      - type: grant_talent
+        talent: talent.initial.divine_insight
+    result_text: 系统将神性纹路刻入你的感知。你现在能够辨认神级物品上的规则残留。

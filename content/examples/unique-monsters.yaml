@@ -1,0 +1,1923 @@
+schema_version: 1
+kind: monster
+id: monster.unique.unique_01
+name: 灰烬小史莱姆
+description: 1 阶独特怪物「吞灯者」灰烬小史莱姆。
+tags:
+- monster
+- unique
+- tier-1
+- fire
+species: 小史莱姆
+variant: 灰烬
+epithet: 吞灯者
+tier: 1
+elements:
+- fire
+threat: 70
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_01
+encounter_weight: 0.05
+lore: 关于「吞灯者」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 隐秘矿洞
+encounter_texts:
+- 你循着传闻来到隐秘矿洞。灰烬小史莱姆从阴影中现身，封号「吞灯者」在空气中低语。
+victory_texts:
+- 你击碎了灰烬小史莱姆的核心，封号「吞灯者」终于从世界上消散。
+defeat_texts:
+- 「吞灯者」的力量远超预期，你只能在重伤前撤出隐秘矿洞。
+loot_texts:
+- 你从「吞灯者」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_01
+name: 灯芯余烬
+description: 击败独特怪物「吞灯者」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-1
+- intelligence
+category: unique_monster
+grade: F
+monster: monster.unique.unique_01
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +1
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_02
+name: 枯枝哥布林窃贼
+description: 1 阶独特怪物「断绳」枯枝哥布林窃贼。
+tags:
+- monster
+- unique
+- tier-1
+- wind
+species: 哥布林窃贼
+variant: 枯枝
+epithet: 断绳
+tier: 1
+elements:
+- wind
+threat: 70
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_02
+encounter_weight: 0.05
+lore: 关于「断绳」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 商道废营
+encounter_texts:
+- 你循着传闻来到商道废营。枯枝哥布林窃贼从阴影中现身，封号「断绳」在空气中低语。
+victory_texts:
+- 你击碎了枯枝哥布林窃贼的核心，封号「断绳」终于从世界上消散。
+defeat_texts:
+- 「断绳」的力量远超预期，你只能在重伤前撤出商道废营。
+loot_texts:
+- 你从「断绳」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_02
+name: 顺风步
+description: 击败独特怪物「断绳」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-1
+- agility
+category: unique_monster
+grade: F
+monster: monster.unique.unique_02
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +1
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_03
+name: 苍白荒原幼狼
+description: 1 阶独特怪物「白牙」苍白荒原幼狼。
+tags:
+- monster
+- unique
+- tier-1
+- thunder
+species: 荒原幼狼
+variant: 苍白
+epithet: 白牙
+tier: 1
+elements:
+- thunder
+threat: 70
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_03
+encounter_weight: 0.05
+lore: 关于「白牙」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 枯草荒原
+encounter_texts:
+- 你循着传闻来到枯草荒原。苍白荒原幼狼从阴影中现身，封号「白牙」在空气中低语。
+victory_texts:
+- 你击碎了苍白荒原幼狼的核心，封号「白牙」终于从世界上消散。
+defeat_texts:
+- 「白牙」的力量远超预期，你只能在重伤前撤出枯草荒原。
+loot_texts:
+- 你从「白牙」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_03
+name: 雷牙
+description: 击败独特怪物「白牙」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-1
+- strength
+category: unique_monster
+grade: F
+monster: monster.unique.unique_03
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_04
+name: 盐壳矿井甲虫
+description: 2 阶独特怪物「盐背」盐壳矿井甲虫。
+tags:
+- monster
+- unique
+- tier-2
+- ice
+species: 矿井甲虫
+variant: 盐壳
+epithet: 盐背
+tier: 2
+elements:
+- ice
+threat: 110
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_04
+encounter_weight: 0.05
+lore: 关于「盐背」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 盐蚀矿道
+encounter_texts:
+- 你循着传闻来到盐蚀矿道。盐壳矿井甲虫从阴影中现身，封号「盐背」在空气中低语。
+victory_texts:
+- 你击碎了盐壳矿井甲虫的核心，封号「盐背」终于从世界上消散。
+defeat_texts:
+- 「盐背」的力量远超预期，你只能在重伤前撤出盐蚀矿道。
+loot_texts:
+- 你从「盐背」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_04
+name: 盐壳
+description: 击败独特怪物「盐背」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-2
+- strength
+category: unique_monster
+grade: F
+monster: monster.unique.unique_04
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_05
+name: 盲眼洞穴蝙蝠
+description: 2 阶独特怪物「回声」盲眼洞穴蝙蝠。
+tags:
+- monster
+- unique
+- tier-2
+- wind
+species: 洞穴蝙蝠
+variant: 盲眼
+epithet: 回声
+tier: 2
+elements:
+- wind
+threat: 110
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_05
+encounter_weight: 0.05
+lore: 关于「回声」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 回声洞窟
+encounter_texts:
+- 你循着传闻来到回声洞窟。盲眼洞穴蝙蝠从阴影中现身，封号「回声」在空气中低语。
+victory_texts:
+- 你击碎了盲眼洞穴蝙蝠的核心，封号「回声」终于从世界上消散。
+defeat_texts:
+- 「回声」的力量远超预期，你只能在重伤前撤出回声洞窟。
+loot_texts:
+- 你从「回声」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_05
+name: 回声定位
+description: 击败独特怪物「回声」后获得的天赋，强化角色的感知。
+tags:
+- unique_monster
+- tier-2
+- perception
+category: unique_monster
+grade: F
+monster: monster.unique.unique_05
+attributes:
+  affinity:
+  - perception
+  affects:
+  - perception
+settlement:
+  layer: additive
+  description: 感知 +1
+effects:
+- type: add_attribute
+  attribute: perception
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_06
+name: 锈斑食腐狼
+description: 2 阶独特怪物「锈牙」锈斑食腐狼。
+tags:
+- monster
+- unique
+- tier-2
+- thunder
+species: 食腐狼
+variant: 锈斑
+epithet: 锈牙
+tier: 2
+elements:
+- thunder
+threat: 110
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_06
+encounter_weight: 0.05
+lore: 关于「锈牙」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 废弃战场
+encounter_texts:
+- 你循着传闻来到废弃战场。锈斑食腐狼从阴影中现身，封号「锈牙」在空气中低语。
+victory_texts:
+- 你击碎了锈斑食腐狼的核心，封号「锈牙」终于从世界上消散。
+defeat_texts:
+- 「锈牙」的力量远超预期，你只能在重伤前撤出废弃战场。
+loot_texts:
+- 你从「锈牙」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_06
+name: 锈蚀嗅觉
+description: 击败独特怪物「锈牙」后获得的天赋，强化角色的感知。
+tags:
+- unique_monster
+- tier-2
+- perception
+category: unique_monster
+grade: F
+monster: monster.unique.unique_06
+attributes:
+  affinity:
+  - perception
+  affects:
+  - perception
+settlement:
+  layer: additive
+  description: 感知 +1
+effects:
+- type: add_attribute
+  attribute: perception
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_07
+name: 破礼帽哥布林巫师
+description: 3 阶独特怪物「空帽」破礼帽哥布林巫师。
+tags:
+- monster
+- unique
+- tier-3
+- fire
+species: 哥布林巫师
+variant: 破礼帽
+epithet: 空帽
+tier: 3
+elements:
+- fire
+threat: 170
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_07
+encounter_weight: 0.05
+lore: 关于「空帽」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 哥布林营地
+encounter_texts:
+- 你循着传闻来到哥布林营地。破礼帽哥布林巫师从阴影中现身，封号「空帽」在空气中低语。
+victory_texts:
+- 你击碎了破礼帽哥布林巫师的核心，封号「空帽」终于从世界上消散。
+defeat_texts:
+- 「空帽」的力量远超预期，你只能在重伤前撤出哥布林营地。
+loot_texts:
+- 你从「空帽」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_07
+name: 空帽咒印
+description: 击败独特怪物「空帽」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-3
+- intelligence
+category: unique_monster
+grade: E
+monster: monster.unique.unique_07
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +1
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_08
+name: 沉泥沼泽魔像
+description: 3 阶独特怪物「泥王」沉泥沼泽魔像。
+tags:
+- monster
+- unique
+- tier-3
+- ice
+species: 沼泽魔像
+variant: 沉泥
+epithet: 泥王
+tier: 3
+elements:
+- ice
+threat: 170
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_08
+encounter_weight: 0.05
+lore: 关于「泥王」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 腐沼深处
+encounter_texts:
+- 你循着传闻来到腐沼深处。沉泥沼泽魔像从阴影中现身，封号「泥王」在空气中低语。
+victory_texts:
+- 你击碎了沉泥沼泽魔像的核心，封号「泥王」终于从世界上消散。
+defeat_texts:
+- 「泥王」的力量远超预期，你只能在重伤前撤出腐沼深处。
+loot_texts:
+- 你从「泥王」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_08
+name: 泥壳
+description: 击败独特怪物「泥王」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-3
+- strength
+category: unique_monster
+grade: E
+monster: monster.unique.unique_08
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_09
+name: 蓝羽雷鸟
+description: 3 阶独特怪物「闪电贩子」蓝羽雷鸟。
+tags:
+- monster
+- unique
+- tier-3
+- thunder
+species: 雷鸟
+variant: 蓝羽
+epithet: 闪电贩子
+tier: 3
+elements:
+- thunder
+threat: 170
+mastery_drop: 0
+unique: true
+reward_talent: talent.unique.unique_09
+encounter_weight: 0.05
+lore: 关于「闪电贩子」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 雷云崖
+encounter_texts:
+- 你循着传闻来到雷云崖。蓝羽雷鸟从阴影中现身，封号「闪电贩子」在空气中低语。
+victory_texts:
+- 你击碎了蓝羽雷鸟的核心，封号「闪电贩子」终于从世界上消散。
+defeat_texts:
+- 「闪电贩子」的力量远超预期，你只能在重伤前撤出雷云崖。
+loot_texts:
+- 你从「闪电贩子」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_09
+name: 避雷直觉
+description: 击败独特怪物「闪电贩子」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-3
+- agility
+category: unique_monster
+grade: E
+monster: monster.unique.unique_09
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +1
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_10
+name: 冻骨矿坑尸王
+description: 4 阶独特怪物「霜棺」冻骨矿坑尸王。
+tags:
+- monster
+- unique
+- tier-4
+- ice
+species: 矿坑尸王
+variant: 冻骨
+epithet: 霜棺
+tier: 4
+elements:
+- ice
+threat: 260
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_10
+encounter_weight: 0.05
+lore: 关于「霜棺」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 冰封墓穴
+encounter_texts:
+- 你循着传闻来到冰封墓穴。冻骨矿坑尸王从阴影中现身，封号「霜棺」在空气中低语。
+victory_texts:
+- 你击碎了冻骨矿坑尸王的核心，封号「霜棺」终于从世界上消散。
+defeat_texts:
+- 「霜棺」的力量远超预期，你只能在重伤前撤出冰封墓穴。
+loot_texts:
+- 你从「霜棺」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_10
+name: 霜棺之息
+description: 击败独特怪物「霜棺」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-4
+- spirit
+category: unique_monster
+grade: D
+monster: monster.unique.unique_10
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +1
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_11
+name: 焦甲熔核佣兵
+description: 4 阶独特怪物「炉心逃兵」焦甲熔核佣兵。
+tags:
+- monster
+- unique
+- tier-4
+- fire
+species: 熔核佣兵
+variant: 焦甲
+epithet: 炉心逃兵
+tier: 4
+elements:
+- fire
+threat: 260
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_11
+encounter_weight: 0.05
+lore: 关于「炉心逃兵」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 废弃熔炉
+encounter_texts:
+- 你循着传闻来到废弃熔炉。焦甲熔核佣兵从阴影中现身，封号「炉心逃兵」在空气中低语。
+victory_texts:
+- 你击碎了焦甲熔核佣兵的核心，封号「炉心逃兵」终于从世界上消散。
+defeat_texts:
+- 「炉心逃兵」的力量远超预期，你只能在重伤前撤出废弃熔炉。
+loot_texts:
+- 你从「炉心逃兵」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_11
+name: 炉心耐性
+description: 击败独特怪物「炉心逃兵」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-4
+- strength
+category: unique_monster
+grade: D
+monster: monster.unique.unique_11
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_12
+name: 灰翼荒原秃鹫
+description: 4 阶独特怪物「风葬者」灰翼荒原秃鹫。
+tags:
+- monster
+- unique
+- tier-4
+- wind
+species: 荒原秃鹫
+variant: 灰翼
+epithet: 风葬者
+tier: 4
+elements:
+- wind
+threat: 260
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_12
+encounter_weight: 0.05
+lore: 关于「风葬者」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 风蚀石林
+encounter_texts:
+- 你循着传闻来到风蚀石林。灰翼荒原秃鹫从阴影中现身，封号「风葬者」在空气中低语。
+victory_texts:
+- 你击碎了灰翼荒原秃鹫的核心，封号「风葬者」终于从世界上消散。
+defeat_texts:
+- 「风葬者」的力量远超预期，你只能在重伤前撤出风蚀石林。
+loot_texts:
+- 你从「风葬者」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_12
+name: 风葬视野
+description: 击败独特怪物「风葬者」后获得的天赋，强化角色的感知。
+tags:
+- unique_monster
+- tier-4
+- perception
+category: unique_monster
+grade: D
+monster: monster.unique.unique_12
+attributes:
+  affinity:
+  - perception
+  affects:
+  - perception
+settlement:
+  layer: additive
+  description: 感知 +1
+effects:
+- type: add_attribute
+  attribute: perception
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_13
+name: 裂纹雷鸣猎手
+description: 4 阶独特怪物「雷纹猎人」裂纹雷鸣猎手。
+tags:
+- monster
+- unique
+- tier-4
+- thunder
+species: 雷鸣猎手
+variant: 裂纹
+epithet: 雷纹猎人
+tier: 4
+elements:
+- thunder
+threat: 260
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_13
+encounter_weight: 0.05
+lore: 关于「雷纹猎人」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 雷痕丘陵
+encounter_texts:
+- 你循着传闻来到雷痕丘陵。裂纹雷鸣猎手从阴影中现身，封号「雷纹猎人」在空气中低语。
+victory_texts:
+- 你击碎了裂纹雷鸣猎手的核心，封号「雷纹猎人」终于从世界上消散。
+defeat_texts:
+- 「雷纹猎人」的力量远超预期，你只能在重伤前撤出雷痕丘陵。
+loot_texts:
+- 你从「雷纹猎人」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_13
+name: 雷纹标记
+description: 击败独特怪物「雷纹猎人」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-4
+- agility
+category: unique_monster
+grade: D
+monster: monster.unique.unique_13
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +1
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_14
+name: 空页铭文抄写员
+description: 5 阶独特怪物「无面抄写员」空页铭文抄写员。
+tags:
+- monster
+- unique
+- tier-5
+- thunder
+- ice
+species: 铭文抄写员
+variant: 空页
+epithet: 无面抄写员
+tier: 5
+elements:
+- thunder
+- ice
+threat: 390
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_14
+encounter_weight: 0.05
+lore: 关于「无面抄写员」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 沉没书库
+encounter_texts:
+- 你循着传闻来到沉没书库。空页铭文抄写员从阴影中现身，封号「无面抄写员」在空气中低语。
+victory_texts:
+- 你击碎了空页铭文抄写员的核心，封号「无面抄写员」终于从世界上消散。
+defeat_texts:
+- 「无面抄写员」的力量远超预期，你只能在重伤前撤出沉没书库。
+loot_texts:
+- 你从「无面抄写员」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_14
+name: 无面抄写
+description: 击败独特怪物「无面抄写员」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-5
+- intelligence
+category: unique_monster
+grade: C
+monster: monster.unique.unique_14
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +1
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_15
+name: 断门构造体守卫
+description: 5 阶独特怪物「灰墙」断门构造体守卫。
+tags:
+- monster
+- unique
+- tier-5
+- fire
+species: 构造体守卫
+variant: 断门
+epithet: 灰墙
+tier: 5
+elements:
+- fire
+threat: 390
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_15
+encounter_weight: 0.05
+lore: 关于「灰墙」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 古代工坊
+encounter_texts:
+- 你循着传闻来到古代工坊。断门构造体守卫从阴影中现身，封号「灰墙」在空气中低语。
+victory_texts:
+- 你击碎了断门构造体守卫的核心，封号「灰墙」终于从世界上消散。
+defeat_texts:
+- 「灰墙」的力量远超预期，你只能在重伤前撤出古代工坊。
+loot_texts:
+- 你从「灰墙」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_15
+name: 灰墙
+description: 击败独特怪物「灰墙」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-5
+- strength
+category: unique_monster
+grade: C
+monster: monster.unique.unique_15
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_16
+name: 霜潮霜潮女妖
+description: 5 阶独特怪物「潮鸣」霜潮霜潮女妖。
+tags:
+- monster
+- unique
+- tier-5
+- ice
+- wind
+species: 霜潮女妖
+variant: 霜潮
+epithet: 潮鸣
+tier: 5
+elements:
+- ice
+- wind
+threat: 390
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_16
+encounter_weight: 0.05
+lore: 关于「潮鸣」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 冻结港湾
+encounter_texts:
+- 你循着传闻来到冻结港湾。霜潮霜潮女妖从阴影中现身，封号「潮鸣」在空气中低语。
+victory_texts:
+- 你击碎了霜潮霜潮女妖的核心，封号「潮鸣」终于从世界上消散。
+defeat_texts:
+- 「潮鸣」的力量远超预期，你只能在重伤前撤出冻结港湾。
+loot_texts:
+- 你从「潮鸣」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_16
+name: 潮鸣
+description: 击败独特怪物「潮鸣」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-5
+- spirit
+category: unique_monster
+grade: C
+monster: monster.unique.unique_16
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +1
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_17
+name: 残塔雷暴骑士
+description: 5 阶独特怪物「断塔」残塔雷暴骑士。
+tags:
+- monster
+- unique
+- tier-5
+- thunder
+species: 雷暴骑士
+variant: 残塔
+epithet: 断塔
+tier: 5
+elements:
+- thunder
+threat: 390
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_17
+encounter_weight: 0.05
+lore: 关于「断塔」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 倒塌塔楼
+encounter_texts:
+- 你循着传闻来到倒塌塔楼。残塔雷暴骑士从阴影中现身，封号「断塔」在空气中低语。
+victory_texts:
+- 你击碎了残塔雷暴骑士的核心，封号「断塔」终于从世界上消散。
+defeat_texts:
+- 「断塔」的力量远超预期，你只能在重伤前撤出倒塌塔楼。
+loot_texts:
+- 你从「断塔」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_17
+name: 断塔冲锋
+description: 击败独特怪物「断塔」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-5
+- agility
+category: unique_monster
+grade: C
+monster: monster.unique.unique_17
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +1
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_18
+name: 赤冠熔核蜥蜴王
+description: 6 阶独特怪物「熔冠」赤冠熔核蜥蜴王。
+tags:
+- monster
+- unique
+- tier-6
+- fire
+species: 熔核蜥蜴王
+variant: 赤冠
+epithet: 熔冠
+tier: 6
+elements:
+- fire
+threat: 580
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_18
+encounter_weight: 0.05
+lore: 关于「熔冠」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 地心熔道
+encounter_texts:
+- 你循着传闻来到地心熔道。赤冠熔核蜥蜴王从阴影中现身，封号「熔冠」在空气中低语。
+victory_texts:
+- 你击碎了赤冠熔核蜥蜴王的核心，封号「熔冠」终于从世界上消散。
+defeat_texts:
+- 「熔冠」的力量远超预期，你只能在重伤前撤出地心熔道。
+loot_texts:
+- 你从「熔冠」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_18
+name: 熔冠
+description: 击败独特怪物「熔冠」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-6
+- strength
+category: unique_monster
+grade: B
+monster: monster.unique.unique_18
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +1
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_19
+name: 双月霜墓守夜人
+description: 6 阶独特怪物「双冬」双月霜墓守夜人。
+tags:
+- monster
+- unique
+- tier-6
+- ice
+species: 霜墓守夜人
+variant: 双月
+epithet: 双冬
+tier: 6
+elements:
+- ice
+threat: 580
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_19
+encounter_weight: 0.05
+lore: 关于「双冬」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 霜月墓园
+encounter_texts:
+- 你循着传闻来到霜月墓园。双月霜墓守夜人从阴影中现身，封号「双冬」在空气中低语。
+victory_texts:
+- 你击碎了双月霜墓守夜人的核心，封号「双冬」终于从世界上消散。
+defeat_texts:
+- 「双冬」的力量远超预期，你只能在重伤前撤出霜月墓园。
+loot_texts:
+- 你从「双冬」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_19
+name: 双冬
+description: 击败独特怪物「双冬」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-6
+- spirit
+category: unique_monster
+grade: B
+monster: monster.unique.unique_19
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +1
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_20
+name: 百声风暴游魂
+description: 6 阶独特怪物「千风」百声风暴游魂。
+tags:
+- monster
+- unique
+- tier-6
+- wind
+species: 风暴游魂
+variant: 百声
+epithet: 千风
+tier: 6
+elements:
+- wind
+threat: 580
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_20
+encounter_weight: 0.05
+lore: 关于「千风」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 风啸峡谷
+encounter_texts:
+- 你循着传闻来到风啸峡谷。百声风暴游魂从阴影中现身，封号「千风」在空气中低语。
+victory_texts:
+- 你击碎了百声风暴游魂的核心，封号「千风」终于从世界上消散。
+defeat_texts:
+- 「千风」的力量远超预期，你只能在重伤前撤出风啸峡谷。
+loot_texts:
+- 你从「千风」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_20
+name: 千风
+description: 击败独特怪物「千风」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-6
+- agility
+category: unique_monster
+grade: B
+monster: monster.unique.unique_20
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +1
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_21
+name: 黑云深渊雷虫
+description: 6 阶独特怪物「黑雷」黑云深渊雷虫。
+tags:
+- monster
+- unique
+- tier-6
+- thunder
+species: 深渊雷虫
+variant: 黑云
+epithet: 黑雷
+tier: 6
+elements:
+- thunder
+threat: 580
+mastery_drop: 1
+unique: true
+reward_talent: talent.unique.unique_21
+encounter_weight: 0.05
+lore: 关于「黑雷」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 雷鸣深渊
+encounter_texts:
+- 你循着传闻来到雷鸣深渊。黑云深渊雷虫从阴影中现身，封号「黑雷」在空气中低语。
+victory_texts:
+- 你击碎了黑云深渊雷虫的核心，封号「黑雷」终于从世界上消散。
+defeat_texts:
+- 「黑雷」的力量远超预期，你只能在重伤前撤出雷鸣深渊。
+loot_texts:
+- 你从「黑雷」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_21
+name: 黑雷
+description: 击败独特怪物「黑雷」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-6
+- intelligence
+category: unique_monster
+grade: B
+monster: monster.unique.unique_21
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +1
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 1
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_22
+name: 白歌霜墓女妖
+description: 7 阶独特怪物「霜墓哀歌」白歌霜墓女妖。
+tags:
+- monster
+- unique
+- tier-7
+- ice
+species: 霜墓女妖
+variant: 白歌
+epithet: 霜墓哀歌
+tier: 7
+elements:
+- ice
+threat: 900
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_22
+encounter_weight: 0.05
+lore: 关于「霜墓哀歌」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 永冻墓群
+encounter_texts:
+- 你循着传闻来到永冻墓群。白歌霜墓女妖从阴影中现身，封号「霜墓哀歌」在空气中低语。
+victory_texts:
+- 你击碎了白歌霜墓女妖的核心，封号「霜墓哀歌」终于从世界上消散。
+defeat_texts:
+- 「霜墓哀歌」的力量远超预期，你只能在重伤前撤出永冻墓群。
+loot_texts:
+- 你从「霜墓哀歌」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_22
+name: 哀歌回响
+description: 击败独特怪物「霜墓哀歌」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-7
+- spirit
+category: unique_monster
+grade: A
+monster: monster.unique.unique_22
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +2
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_23
+name: 赤冠熔核暴君
+description: 7 阶独特怪物「熔世火冠」赤冠熔核暴君。
+tags:
+- monster
+- unique
+- tier-7
+- fire
+species: 熔核暴君
+variant: 赤冠
+epithet: 熔世火冠
+tier: 7
+elements:
+- fire
+threat: 900
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_23
+encounter_weight: 0.05
+lore: 关于「熔世火冠」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 熔火王座
+encounter_texts:
+- 你循着传闻来到熔火王座。赤冠熔核暴君从阴影中现身，封号「熔世火冠」在空气中低语。
+victory_texts:
+- 你击碎了赤冠熔核暴君的核心，封号「熔世火冠」终于从世界上消散。
+defeat_texts:
+- 「熔世火冠」的力量远超预期，你只能在重伤前撤出熔火王座。
+loot_texts:
+- 你从「熔世火冠」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_23
+name: 火冠
+description: 击败独特怪物「熔世火冠」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-7
+- intelligence
+category: unique_monster
+grade: A
+monster: monster.unique.unique_23
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +2
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_24
+name: 断翼风蚀狮鹫
+description: 7 阶独特怪物「裂空」断翼风蚀狮鹫。
+tags:
+- monster
+- unique
+- tier-7
+- wind
+species: 风蚀狮鹫
+variant: 断翼
+epithet: 裂空
+tier: 7
+elements:
+- wind
+threat: 900
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_24
+encounter_weight: 0.05
+lore: 关于「裂空」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 天空断崖
+encounter_texts:
+- 你循着传闻来到天空断崖。断翼风蚀狮鹫从阴影中现身，封号「裂空」在空气中低语。
+victory_texts:
+- 你击碎了断翼风蚀狮鹫的核心，封号「裂空」终于从世界上消散。
+defeat_texts:
+- 「裂空」的力量远超预期，你只能在重伤前撤出天空断崖。
+loot_texts:
+- 你从「裂空」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_24
+name: 裂空
+description: 击败独特怪物「裂空」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-7
+- agility
+category: unique_monster
+grade: A
+monster: monster.unique.unique_24
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +2
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_25
+name: 刑雷雷鸣刑吏
+description: 7 阶独特怪物「雷狱」刑雷雷鸣刑吏。
+tags:
+- monster
+- unique
+- tier-7
+- thunder
+species: 雷鸣刑吏
+variant: 刑雷
+epithet: 雷狱
+tier: 7
+elements:
+- thunder
+threat: 900
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_25
+encounter_weight: 0.05
+lore: 关于「雷狱」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 雷刑高塔
+encounter_texts:
+- 你循着传闻来到雷刑高塔。刑雷雷鸣刑吏从阴影中现身，封号「雷狱」在空气中低语。
+victory_texts:
+- 你击碎了刑雷雷鸣刑吏的核心，封号「雷狱」终于从世界上消散。
+defeat_texts:
+- 「雷狱」的力量远超预期，你只能在重伤前撤出雷刑高塔。
+loot_texts:
+- 你从「雷狱」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_25
+name: 雷狱
+description: 击败独特怪物「雷狱」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-7
+- strength
+category: unique_monster
+grade: A
+monster: monster.unique.unique_25
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +2
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_26
+name: 裂天雷暴巨像
+description: 8 阶独特怪物「裂天雷主」裂天雷暴巨像。
+tags:
+- monster
+- unique
+- tier-8
+- thunder
+species: 雷暴巨像
+variant: 裂天
+epithet: 裂天雷主
+tier: 8
+elements:
+- thunder
+threat: 1400
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_26
+encounter_weight: 0.05
+lore: 关于「裂天雷主」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 破碎天穹
+encounter_texts:
+- 你循着传闻来到破碎天穹。裂天雷暴巨像从阴影中现身，封号「裂天雷主」在空气中低语。
+victory_texts:
+- 你击碎了裂天雷暴巨像的核心，封号「裂天雷主」终于从世界上消散。
+defeat_texts:
+- 「裂天雷主」的力量远超预期，你只能在重伤前撤出破碎天穹。
+loot_texts:
+- 你从「裂天雷主」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_26
+name: 天雷核心
+description: 击败独特怪物「裂天雷主」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-8
+- intelligence
+category: unique_monster
+grade: S
+monster: monster.unique.unique_26
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +2
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_27
+name: 永冬霜墓女王
+description: 8 阶独特怪物「永冻王座」永冬霜墓女王。
+tags:
+- monster
+- unique
+- tier-8
+- ice
+species: 霜墓女王
+variant: 永冬
+epithet: 永冻王座
+tier: 8
+elements:
+- ice
+threat: 1400
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_27
+encounter_weight: 0.05
+lore: 关于「永冻王座」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 极夜冰宫
+encounter_texts:
+- 你循着传闻来到极夜冰宫。永冬霜墓女王从阴影中现身，封号「永冻王座」在空气中低语。
+victory_texts:
+- 你击碎了永冬霜墓女王的核心，封号「永冻王座」终于从世界上消散。
+defeat_texts:
+- 「永冻王座」的力量远超预期，你只能在重伤前撤出极夜冰宫。
+loot_texts:
+- 你从「永冻王座」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_27
+name: 永冻王座
+description: 击败独特怪物「永冻王座」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-8
+- spirit
+category: unique_monster
+grade: S
+monster: monster.unique.unique_27
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +2
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_28
+name: 赤风风暴巨人
+description: 8 阶独特怪物「焚风」赤风风暴巨人。
+tags:
+- monster
+- unique
+- tier-8
+- fire
+- wind
+species: 风暴巨人
+variant: 赤风
+epithet: 焚风
+tier: 8
+elements:
+- fire
+- wind
+threat: 1400
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_28
+encounter_weight: 0.05
+lore: 关于「焚风」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 焚风峡谷
+encounter_texts:
+- 你循着传闻来到焚风峡谷。赤风风暴巨人从阴影中现身，封号「焚风」在空气中低语。
+victory_texts:
+- 你击碎了赤风风暴巨人的核心，封号「焚风」终于从世界上消散。
+defeat_texts:
+- 「焚风」的力量远超预期，你只能在重伤前撤出焚风峡谷。
+loot_texts:
+- 你从「焚风」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_28
+name: 焚风
+description: 击败独特怪物「焚风」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-8
+- strength
+category: unique_monster
+grade: S
+monster: monster.unique.unique_28
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +2
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_29
+name: 无昼深渊雷兽
+description: 8 阶独特怪物「无昼雷兽」无昼深渊雷兽。
+tags:
+- monster
+- unique
+- tier-8
+- thunder
+- ice
+species: 深渊雷兽
+variant: 无昼
+epithet: 无昼雷兽
+tier: 8
+elements:
+- thunder
+- ice
+threat: 1400
+mastery_drop: 2
+unique: true
+reward_talent: talent.unique.unique_29
+encounter_weight: 0.05
+lore: 关于「无昼雷兽」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 无光深渊
+encounter_texts:
+- 你循着传闻来到无光深渊。无昼深渊雷兽从阴影中现身，封号「无昼雷兽」在空气中低语。
+victory_texts:
+- 你击碎了无昼深渊雷兽的核心，封号「无昼雷兽」终于从世界上消散。
+defeat_texts:
+- 「无昼雷兽」的力量远超预期，你只能在重伤前撤出无光深渊。
+loot_texts:
+- 你从「无昼雷兽」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_29
+name: 无昼雷兽
+description: 击败独特怪物「无昼雷兽」后获得的天赋，强化角色的敏捷。
+tags:
+- unique_monster
+- tier-8
+- agility
+category: unique_monster
+grade: S
+monster: monster.unique.unique_29
+attributes:
+  affinity:
+  - agility
+  affects:
+  - agility
+settlement:
+  layer: additive
+  description: 敏捷 +2
+effects:
+- type: add_attribute
+  attribute: agility
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_30
+name: 天穹天穹风暴领主
+description: 9 阶独特怪物「天穹暴君」天穹天穹风暴领主。
+tags:
+- monster
+- unique
+- tier-9
+- wind
+species: 天穹风暴领主
+variant: 天穹
+epithet: 天穹暴君
+tier: 9
+elements:
+- wind
+threat: 2200
+mastery_drop: 3
+unique: true
+reward_talent: talent.unique.unique_30
+encounter_weight: 0.05
+lore: 关于「天穹暴君」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 天空裂隙
+encounter_texts:
+- 你循着传闻来到天空裂隙。天穹天穹风暴领主从阴影中现身，封号「天穹暴君」在空气中低语。
+victory_texts:
+- 你击碎了天穹天穹风暴领主的核心，封号「天穹暴君」终于从世界上消散。
+defeat_texts:
+- 「天穹暴君」的力量远超预期，你只能在重伤前撤出天空裂隙。
+loot_texts:
+- 你从「天穹暴君」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_30
+name: 天穹王冠
+description: 击败独特怪物「天穹暴君」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-9
+- intelligence
+category: unique_monster
+grade: SS
+monster: monster.unique.unique_30
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +2
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_31
+name: 地心深渊蠕虫
+description: 9 阶独特怪物「地心吞主」地心深渊蠕虫。
+tags:
+- monster
+- unique
+- tier-9
+- ice
+- thunder
+species: 深渊蠕虫
+variant: 地心
+epithet: 地心吞主
+tier: 9
+elements:
+- ice
+- thunder
+threat: 2200
+mastery_drop: 3
+unique: true
+reward_talent: talent.unique.unique_31
+encounter_weight: 0.05
+lore: 关于「地心吞主」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 地底裂隙
+encounter_texts:
+- 你循着传闻来到地底裂隙。地心深渊蠕虫从阴影中现身，封号「地心吞主」在空气中低语。
+victory_texts:
+- 你击碎了地心深渊蠕虫的核心，封号「地心吞主」终于从世界上消散。
+defeat_texts:
+- 「地心吞主」的力量远超预期，你只能在重伤前撤出地底裂隙。
+loot_texts:
+- 你从「地心吞主」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_31
+name: 地心吞主
+description: 击败独特怪物「地心吞主」后获得的天赋，强化角色的力量。
+tags:
+- unique_monster
+- tier-9
+- strength
+category: unique_monster
+grade: SS
+monster: monster.unique.unique_31
+attributes:
+  affinity:
+  - strength
+  affects:
+  - strength
+settlement:
+  layer: additive
+  description: 力量 +2
+effects:
+- type: add_attribute
+  attribute: strength
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_32
+name: 终焰熔核古龙
+description: 9 阶独特怪物「终焰」终焰熔核古龙。
+tags:
+- monster
+- unique
+- tier-9
+- fire
+species: 熔核古龙
+variant: 终焰
+epithet: 终焰
+tier: 9
+elements:
+- fire
+threat: 2200
+mastery_drop: 3
+unique: true
+reward_talent: talent.unique.unique_32
+encounter_weight: 0.05
+lore: 关于「终焰」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 世界熔炉
+encounter_texts:
+- 你循着传闻来到世界熔炉。终焰熔核古龙从阴影中现身，封号「终焰」在空气中低语。
+victory_texts:
+- 你击碎了终焰熔核古龙的核心，封号「终焰」终于从世界上消散。
+defeat_texts:
+- 「终焰」的力量远超预期，你只能在重伤前撤出世界熔炉。
+loot_texts:
+- 你从「终焰」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_32
+name: 终焰
+description: 击败独特怪物「终焰」后获得的天赋，强化角色的精神。
+tags:
+- unique_monster
+- tier-9
+- spirit
+category: unique_monster
+grade: SS
+monster: monster.unique.unique_32
+attributes:
+  affinity:
+  - spirit
+  affects:
+  - spirit
+settlement:
+  layer: additive
+  description: 精神 +2
+effects:
+- type: add_attribute
+  attribute: spirit
+  value: 2
+---
+schema_version: 1
+kind: monster
+id: monster.unique.unique_33
+name: 万雷雷暴帝像
+description: 9 阶独特怪物「万雷之庭」万雷雷暴帝像。
+tags:
+- monster
+- unique
+- tier-9
+- thunder
+species: 雷暴帝像
+variant: 万雷
+epithet: 万雷之庭
+tier: 9
+elements:
+- thunder
+threat: 2200
+mastery_drop: 3
+unique: true
+reward_talent: talent.unique.unique_33
+encounter_weight: 0.05
+lore: 关于「万雷之庭」的传闻已经流传多年，真正见过它的人很少。
+habitats:
+- 雷霆王庭
+encounter_texts:
+- 你循着传闻来到雷霆王庭。万雷雷暴帝像从阴影中现身，封号「万雷之庭」在空气中低语。
+victory_texts:
+- 你击碎了万雷雷暴帝像的核心，封号「万雷之庭」终于从世界上消散。
+defeat_texts:
+- 「万雷之庭」的力量远超预期，你只能在重伤前撤出雷霆王庭。
+loot_texts:
+- 你从「万雷之庭」的残骸中得到一件只属于它的力量结晶。
+---
+schema_version: 1
+kind: talent
+id: talent.unique.unique_33
+name: 万雷之庭
+description: 击败独特怪物「万雷之庭」后获得的天赋，强化角色的智力。
+tags:
+- unique_monster
+- tier-9
+- intelligence
+category: unique_monster
+grade: SS
+monster: monster.unique.unique_33
+attributes:
+  affinity:
+  - intelligence
+  affects:
+  - intelligence
+settlement:
+  layer: additive
+  description: 智力 +2
+effects:
+- type: add_attribute
+  attribute: intelligence
+  value: 2

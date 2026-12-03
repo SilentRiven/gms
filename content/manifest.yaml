@@ -1,0 +1,6 @@
+schema_version: 1
+content_version: 0.1.0
+status: draft
+files:
+  - examples/sample-content.yaml
+  - examples/unique-monsters.yaml

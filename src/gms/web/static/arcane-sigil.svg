@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <g stroke="#fff" stroke-linecap="round">
+    <circle cx="256" cy="256" r="226" stroke-width="4" opacity=".8"/>
+    <circle cx="256" cy="256" r="194" stroke-width="2" opacity=".55" stroke-dasharray="3 13"/>
+    <circle cx="256" cy="256" r="142" stroke-width="3" opacity=".9"/>
+    <circle cx="256" cy="256" r="72" stroke-width="2" opacity=".7"/>
+    <path d="M256 30v66M256 416v66M30 256h66M416 256h66" stroke-width="4" opacity=".7"/>
+    <path d="M96 96l48 48M368 368l48 48M416 96l-48 48M144 368l-48 48" stroke-width="3" opacity=".45"/>
+    <path d="M256 114l123 71v142l-123 71-123-71V185l123-71Z" stroke-width="3" opacity=".8"/>
+    <path d="M256 160l84 48v96l-84 48-84-48v-96l84-48Z" stroke-width="2" opacity=".65"/>
+    <path d="M256 84l149 86v172l-149 86-149-86V170L256 84Z" stroke-width="2" opacity=".35"/>
+    <path d="M256 198l50 29v58l-50 29-50-29v-58l50-29Z" stroke-width="3" opacity=".9"/>
+    <path d="M256 218v78M217 256h78" stroke-width="2" opacity=".8"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="256" cy="30" r="7"/><circle cx="256" cy="482" r="7"/>
+    <circle cx="30" cy="256" r="7"/><circle cx="482" cy="256" r="7"/>
+    <circle cx="96" cy="96" r="5" opacity=".7"/><circle cx="416" cy="96" r="5" opacity=".7"/>
+    <circle cx="96" cy="416" r="5" opacity=".7"/><circle cx="416" cy="416" r="5" opacity=".7"/>
+    <circle cx="256" cy="114" r="4" opacity=".7"/><circle cx="379" cy="185" r="4" opacity=".7"/>
+    <circle cx="379" cy="327" r="4" opacity=".7"/><circle cx="256" cy="398" r="4" opacity=".7"/>
+    <circle cx="133" cy="327" r="4" opacity=".7"/><circle cx="133" cy="185" r="4" opacity=".7"/>
+  </g>
+</svg>

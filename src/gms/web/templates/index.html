@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="muted">GOD OF MAGIC SIMULATOR</p>
+  <h1>法神模拟器</h1>
+  <p>一次完整人生，一段剑与魔法的旅程。你能在这个世界创造属于自己的神话吗？</p>
+  <div class="grid">
+    {% for origin in origins %}
+      <section class="panel">
+        <h2>{{ origin.name }}</h2>
+        <p class="muted">{{ origin.description }}</p>
+        <p class="muted">初始属性：智力 {{ origin.attribute_ranges.intelligence.min }}–{{ origin.attribute_ranges.intelligence.max }} · 精神 {{ origin.attribute_ranges.spirit.min }}–{{ origin.attribute_ranges.spirit.max }} · 力量 {{ origin.attribute_ranges.strength.min }}–{{ origin.attribute_ranges.strength.max }}</p>
+        <p><span class="tag">{{ origin.birthplace }}</span></p>
+        <a class="button" href="/new?origin_id={{ origin.id }}">选择这个出身</a>
+      </section>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}选择初始魔法天赋{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/talent-cards.css">{% endblock %}
+{% block content %}
+<div class="talent-stage">
+  <header class="talent-hero">
+    <p class="talent-kicker">角色创建 · {{ origin.birthplace }}</p>
+    <h1>选择初始魔法天赋</h1>
+    <p>你从 {{ origin.name }} 起步。命运只允许你携带一种天赋进入这一生。</p>
+  </header>
+
+  <div class="talent-grid">
+    {% for talent in talents %}
+      <article class="talent-card grade-{{ talent.grade.value|lower }}" style="--delay: {{ loop.index0 * 90 }}ms">
+        <div class="talent-card__topline">
+          <span class="grade-badge">{{ talent.grade.value }}</span>
+          <span class="talent-card__type">{{ talent.tags|join(" · ") }}</span>
+        </div>
+        <div class="talent-card__sigil-wrap">
+          <span class="talent-sigil" aria-hidden="true"></span>
+          <span class="talent-card__initial">{{ talent.name[0] }}</span>
+        </div>
+        <h2>{{ talent.name }}</h2>
+        <p class="talent-card__description">{{ talent.description }}</p>
+        <div class="talent-card__meta">
+          {% for tag in talent.tags[:3] %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+        <p class="requirement">关联属性：{{ talent.attributes.affinity|join("、") }}</p>
+        <div class="talent-card__action">
+          <form method="post" action="/new?origin_id={{ origin.id }}&talent_id={{ talent.id }}">
+            <button class="button" type="submit">选择这个天赋</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="talent-footer">
+    <span class="muted">评级越高，出现的概率越稀有。SSS 只属于大创造术。</span>
+    <a class="button secondary" href="/">返回出身选择</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}法神模拟器 · 第 {{ year }} 年{% endblock %}
+{% block content %}
+  <p class="muted">{{ game.character.origin_id }}{% if initial_talent %} · {{ initial_talent.name }}（{{ initial_talent.grade.value }}）{% endif %} · 第 {{ year }} 年 {{ month }} 月 · 累计 {{ game.days_elapsed }} 天</p>
+  <h1>{% if game.status.value == "ended" %}一生终局{% else %}你的法师人生{% endif %}</h1>
+
+  {% if error %}<div class="panel danger">{{ error }}</div>{% endif %}
+
+  <div class="columns">
+    <section class="panel">
+      <h2>人物</h2>
+      <div class="stat"><span>等级</span><strong>{{ game.character.level }}</strong></div>
+      <div class="stat"><span>法师等级</span><strong>{{ game.character.mage_level }}</strong></div>
+      <div class="stat"><span>法师阶段</span><strong>{{ mage_stage }}</strong></div>
+      <div class="stat"><span>冥想收益</span><strong>智力/精神 +{{ meditation_gain }}</strong></div>
+      {% for key, value in game.character.resources.items() %}
+        <div class="stat"><span>资源 · {{ resource_labels.get(key, key) }}</span><strong>{{ value }}</strong></div>
+      {% endfor %}
+      {% for key, value in game.character.growth_modifiers.items() %}
+        <div class="stat"><span>成长 · {{ growth_labels.get(key, key) }}</span><strong>{{ "%+.0f"|format(value * 100) }}%</strong></div>
+      {% endfor %}
+      <div class="stat"><span>智力</span><strong>{{ "%.1f"|format(game.character.attributes.intelligence) }}</strong></div>
+      <div class="stat"><span>精神</span><strong>{{ "%.1f"|format(game.character.attributes.spirit) }}</strong></div>
+      <div class="stat"><span>力量</span><strong>{{ "%.1f"|format(game.character.attributes.strength) }}</strong></div>
+      <div class="stat"><span>敏捷</span><strong>{{ "%.1f"|format(game.character.attributes.agility) }}</strong></div>
+      <div class="stat"><span>感知</span><strong>{{ "%.1f"|format(game.character.attributes.perception) }}</strong></div>
+      <div class="stat"><span>幸运</span><strong>{{ "%.1f"|format(game.character.attributes.luck) }}</strong></div>
+      <div class="stat"><span>生存战力</span><strong>{{ "%.0f"|format(survival_power) }}</strong></div>
+      <div class="stat"><span>魔法战力</span><strong>{{ "%.0f"|format(final_magic_power) }}</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>法术图鉴</h2>
+      {% if known_spells %}
+        {% for spell in known_spells %}
+          <span class="tag">{{ spell.name }} · {{ spell.tier }}阶</span>
+        {% endfor %}
+      {% else %}
+        <p class="muted">你还没有学会任何法术。</p>
+      {% endif %}
+      <div class="stat"><span>已发现</span><strong>{{ known_spells|length }}</strong></div>
+      <div class="stat"><span>大创造术</span><strong>{{ "%.0f"|format(game.great_creation) }}%</strong></div>
+      <div class="stat"><span>火焰专精</span><strong>{{ game.mastery_points.get("fire", 0) }}</strong></div>
+      <div class="stat"><span>冰霜专精</span><strong>{{ game.mastery_points.get("ice", 0) }}</strong></div>
+      <div class="stat"><span>雷霆专精</span><strong>{{ game.mastery_points.get("thunder", 0) }}</strong></div>
+      <div class="stat"><span>疾风专精</span><strong>{{ game.mastery_points.get("wind", 0) }}</strong></div>
+      <div class="stat"><span>奥术专精</span><strong>{{ game.mastery_points.get("arcane_mastery", 0) }}</strong></div>
+    </section>
+  </div>
+
+  {% if game.status.value == "awaiting_choice" and current_event %}
+    <section class="panel ending">
+      <p class="muted">事件 · {{ current_event.event_type.value }}</p>
+      <h2>{{ current_event.name }}</h2>
+      <p>{{ current_event.description }}</p>
+      <div class="actions">
+        {% for item in event_choices %}
+          <div class="choice">
+            <span class="requirement">需要：{{ item.requirements }}</span>
+            {% if item.available %}
+              <form method="post" action="/choose?choice_id={{ item.choice.id }}"><button class="button" type="submit">{{ item.choice.text }}</button></form>
+            {% else %}
+              <span class="button disabled">{{ item.choice.text }} · 暂不可用</span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if game.status.value == "playing" and game.character.mage_level <= 30 %}
+    <section class="panel">
+      <h2>初级法师认证条件</h2>
+      {% if certification_hint %}<p class="requirement">{{ certification_hint }}</p>{% endif %}
+      {% if can_certify %}
+        <p class="muted">你的智力和精神已经达到更高职业等级的要求。</p>
+        <form method="post" action="/certify"><button class="button" type="submit">进行职业认证</button></form>
+      {% else %}
+        <p class="muted">继续冥想提升智力与精神，并保持两者差距不超过较大值的 25%。</p>
+      {% endif %}
+    </section>
+  {% elif game.status.value == "playing" and can_certify %}
+    <section class="panel">
+      <h2>年度职业认证</h2>
+      <p class="muted">你的智力和精神已经达到更高职业等级的要求。</p>
+      <form method="post" action="/certify"><button class="button" type="submit">进行职业认证</button></form>
+    </section>
+  {% endif %}
+
+  {% if game.status.value == "playing" and plunder_ready %}
+    <section class="panel ending">
+      <h2>暴权攫取</h2>
+      <p>冒险中积累的暴权印记已经足够。选择一种攫取方式：</p>
+      <div class="actions">
+        <form method="post" action="/plunder?choice=attribute"><button class="button" type="submit">随机属性 +1</button></form>
+        <form method="post" action="/plunder?choice=element_mastery"><button class="button" type="submit">元素专精 +1（{{ plunder_element_label }}）</button></form>
+        <form method="post" action="/plunder?choice=arcane_mastery"><button class="button" type="submit">奥术专精 +1</button></form>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if game.status.value == "playing" %}
+    <section class="panel">
+      <h2>安排接下来的时间</h2>
+      <p class="muted">按月自动结算。连续行动会持续到关键事件发生。</p>
+      <div class="actions">
+        {% for action in ["meditate", "study", "adventure"] %}
+          <form method="post" action="/action?action={{ action }}&months=1"><button class="button" type="submit">{{ action_labels[action] }} · {% if action in ["meditate", "study"] %}30 天{% else %}4 次{% endif %}</button></form>
+        {% endfor %}
+      </div>
+      <h3>连续规划</h3>
+      <div class="actions">
+        {% for action in ["meditate", "study", "adventure"] %}
+          <form method="post" action="/action?action={{ action }}&months=12"><button class="button secondary" type="submit">{{ action_labels[action] }} · 连续 12 个月</button></form>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if game.days_elapsed > 0 %}
+      <section class="panel">
+        <h2>系统商店</h2>
+        <p class="muted">结算后可以购买刷新出的装备道具与固定属性魔药。当前金币：{{ gold }}</p>
+        <p class="muted">本月道具概率：铁铸 {{ "%.1f"|format(shop_probabilities["IRON"]) }}% · 秘银 {{ "%.1f"|format(shop_probabilities["MITHRIL"]) }}% · 星辉 {{ "%.1f"|format(shop_probabilities["ASTRAL"]) }}% · 龙曜 {{ "%.1f"|format(shop_probabilities["DRAGON"]) }}% · 半神 {{ "%.1f"|format(shop_probabilities["DEMIGOD"]) }}% · 神级 {{ "%.1f"|format(shop_probabilities["GOD"]) }}%</p>
+        <h3>本月装备</h3>
+        <div class="grid">
+          {% for item in artifact_offers %}
+            <article class="panel">
+              <p><span class="tag item-grade-{{ item.item_grade.value|lower }}">{{ shop_grade_labels[item.item_grade.value] }}</span><span class="muted"> · {{ item.price }} 金币</span></p>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+              {% if item.required_talent %}
+                <p class="requirement">购买资格：{{ required_talent_names.get(item.required_talent, item.required_talent) }}</p>
+              {% endif %}
+              {% if item.required_talent and item.required_talent not in game.character.talents %}
+                <span class="button disabled">缺少前置天赋</span>
+              {% elif gold >= item.price %}
+                <form method="post" action="/buy?item_id={{ item.id }}"><button class="button" type="submit">购买</button></form>
+              {% else %}
+                <span class="button disabled">金币不足</span>
+              {% endif %}
+            </article>
+          {% else %}
+            <p class="muted">本月装备栏为空。</p>
+          {% endfor %}
+        </div>
+        <h3>固定魔药</h3>
+        <div class="grid">
+          {% for item in fixed_potions %}
+            <article class="panel">
+              <p class="muted">{{ item.price }} 金币</p>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+              {% if item.required_talent %}
+                <p class="requirement">购买资格：{{ required_talent_names.get(item.required_talent, item.required_talent) }}</p>
+              {% endif %}
+              {% if item.required_talent and item.required_talent not in game.character.talents %}
+                <span class="button disabled">缺少前置天赋</span>
+              {% elif gold >= item.price %}
+                <form method="post" action="/buy?item_id={{ item.id }}"><button class="button" type="submit">购买</button></form>
+              {% else %}
+                <span class="button disabled">金币不足</span>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if resolutions %}
+      <section class="panel">
+        <h2>祂的名字已经出现在世界上</h2>
+        <p class="muted">你知道截止年份。现在必须决定如何接触并解决祂。</p>
+        <div class="grid">
+          {% for option in resolutions %}
+            <div class="panel">
+              <h3>{{ option.event.name }}</h3>
+              <p class="muted">{{ option.event.description }}</p>
+              {% for item in option.choices %}
+                <p class="requirement">需要：{{ item.requirements }}</p>
+                {% if item.available %}
+                  <form method="post" action="/resolve?event_id={{ option.event.id }}"><button class="button" type="submit">{{ item.choice.text }}</button></form>
+                {% else %}
+                  <span class="button disabled">{{ item.choice.text }} · 暂不可用</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+
+  {% if game.status.value == "ended" %}
+    <section class="panel ending">
+      <p class="muted">人生结局</p>
+      <h2>{{ life_ending.name if life_ending else "未命名的人生" }}</h2>
+      <p>{{ life_ending.text if life_ending else "" }}</p>
+    </section>
+    <section class="panel ending">
+      <p class="muted">世界结局</p>
+      <h2>{{ world_ending.name if world_ending else "未命名的世界" }}</h2>
+      <p>{{ world_ending.text if world_ending else "" }}</p>
+    </section>
+    <p><a class="button" href="/">开始新的一生</a></p>
+  {% endif %}
+
+  <section class="panel">
+    <h2>记录</h2>
+    <div class="log">{% for line in game.log[-20:] %}{{ line }}
+{% endfor %}</div>
+  </section>
+{% endblock %}

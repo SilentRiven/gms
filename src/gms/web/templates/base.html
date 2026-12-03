@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}法神模拟器{% endblock %}</title>
+  {% block extra_head %}{% endblock %}
+  <style>
+    :root { color-scheme: dark; --bg:#111018; --panel:#1c1a26; --muted:#a9a2bd; --line:#373247; --gold:#d8b66b; --ink:#f3edf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(circle at 20% 0%, #2a2140 0, #111018 42%); color:var(--ink); font:16px/1.65 ui-serif, "Songti SC", serif; }
+    main { max-width:1100px; margin:0 auto; padding:36px 20px 80px; }
+    h1,h2,h3 { font-weight:500; letter-spacing:.04em; }
+    h1 { font-size:clamp(2rem,5vw,4rem); margin:.2em 0; }
+    h2 { color:var(--gold); }
+    a { color:#e4c57e; }
+    .muted { color:var(--muted); }
+    .panel { background:rgba(28,26,38,.9); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .stat { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dashed var(--line); padding:5px 0; }
+    .tag { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 9px; margin:3px 4px 3px 0; color:var(--muted); font-size:.85rem; }
+    .item-grade-iron { color:#c9c9d0; border-color:#85858e; }
+    .item-grade-mithril { color:#9ad8ff; border-color:#5ca8d8; }
+    .item-grade-astral { color:#d6b4ff; border-color:#9d72e8; box-shadow:0 0 12px rgba(157,114,232,.25); }
+    .item-grade-dragon { color:#ffd278; border-color:#e2a93e; box-shadow:0 0 15px rgba(226,169,62,.3); }
+    .item-grade-demigod { color:#ff9edb; border-color:#ff5fbd; box-shadow:0 0 17px rgba(255,95,189,.32); }
+    .item-grade-god { color:#fff6b0; border-color:#fff0a0; box-shadow:0 0 20px rgba(255,240,160,.4); }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .button { display:inline-block; background:#29243a; color:var(--ink); border:1px solid #514766; border-radius:10px; padding:9px 14px; text-decoration:none; cursor:pointer; font:inherit; }
+    form { display:inline; margin:0; }
+    .button:hover { border-color:var(--gold); color:#fff1c7; }
+    .button.secondary { background:transparent; color:var(--muted); }
+    .button.disabled { opacity:.42; cursor:not-allowed; border-style:dashed; }
+    .choice { min-width:220px; padding:10px; border:1px dashed var(--line); border-radius:10px; }
+    .requirement { color:var(--muted); font-size:.86rem; display:block; margin:6px 0; }
+    .danger { color:#ff9d9d; }
+    .log { white-space:pre-wrap; max-height:320px; overflow:auto; color:var(--muted); }
+    .ending { border-color:var(--gold); background:linear-gradient(135deg,rgba(216,182,107,.12),rgba(28,26,38,.95)); }
+    .columns { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:760px){ .columns{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
